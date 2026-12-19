@@ -1,12 +1,14 @@
 
 import json
 import os
+import struct
 import sys
 from pathlib import Path
 from urllib.parse import urldefrag, urlparse
 from database import complete_scan, create_scan, fail_scan, set_progress
 from services.vision_ai import analyze_screenshots, attach_vision_results
 from services.recommendation_engine import generate_page_recommendations
+from services.keyboard_audit import audit_keyboard
 from playwright.sync_api import sync_playwright
 
 
@@ -233,7 +235,7 @@ def inspect_page(page, url):
 MAX_CAPTURE_HEIGHT = 6000
 
 
-def capture_screenshot(page, path):
+def capture_screenshot(page, path, metadata=None):
     """
     Save a screenshot, trying progressively safer options.
     Returns True if one succeeded. A failure never loses the page's
@@ -260,6 +262,19 @@ def capture_screenshot(page, path):
     for label, options in attempts:
         try:
             page.screenshot(path=str(path), **options)
+            if metadata is not None:
+                # PNG dimensions describe the actual capture, including fallbacks.
+                try:
+                    with Path(path).open("rb") as image:
+                        header = image.read(24)
+                    if header[:8] == b"\x89PNG\r\n\x1a\n":
+                        width, height = struct.unpack(">II", header[16:24])
+                        origin = {"x": 0, "y": 0}
+                        if label == "viewport only":
+                            origin = page.evaluate("() => ({x: window.scrollX, y: window.scrollY})")
+                        metadata.update(width=width, height=height, origin=origin)
+                except Exception:
+                    pass  # Keep the screenshot even if dimensions are unavailable.
             if label != "full page":
                 print(f"Screenshot captured using fallback: {label}")
             return True
@@ -268,6 +283,40 @@ def capture_screenshot(page, path):
             print(f"Screenshot attempt '{label}' failed: {first_line}")
 
     return False
+
+
+def collect_screenshot_bounds(page, violations):
+    """Attach document coordinates for simple axe targets to their affected elements.
+
+    Nested frame and shadow targets need separate coordinate handling and are skipped.
+    """
+    targets = []
+    elements = []
+    for violation in violations:
+        for element in violation.get("affectedElements", []):
+            target = element.get("target", [])
+            if len(target) == 1 and isinstance(target[0], str):
+                targets.append(target[0])
+                elements.append(element)
+    if not targets:
+        return
+    try:
+        bounds = page.evaluate("""selectors => selectors.map(selector => {
+            try {
+                const element = document.querySelector(selector);
+                if (!element) return null;
+                const rect = element.getBoundingClientRect();
+                if (!rect.width || !rect.height) return null;
+                return {x: rect.left + window.scrollX, y: rect.top + window.scrollY,
+                    width: rect.width, height: rect.height};
+            } catch { return null; }
+        })""", targets)
+        for element, rect in zip(elements, bounds):
+            if rect:
+                element["screenshot_bounds"] = rect
+    except Exception:
+        # A changing page can invalidate targets. The audit remains usable.
+        return
 
 
 # -------------------------------
@@ -335,11 +384,17 @@ def _scan(start_url, skip_vision, max_pages, scan_id):
                     f"{shots_folder}/page_{len(results) + 1}.png"
                 )
 
+                screenshot_metadata = {}
                 captured = capture_screenshot(
-                    page, SCREENSHOT_DIR / screenshot_name
+                    page, SCREENSHOT_DIR / screenshot_name, screenshot_metadata
                 )
 
                 data["screenshot"] = screenshot_name if captured else None
+                if captured and screenshot_metadata:
+                    data["screenshot_metadata"] = screenshot_metadata
+                    collect_screenshot_bounds(page, data["accessibility"]["violations"])
+
+                data["keyboard_audit"] = audit_keyboard(page)
 
                 # Collect context for the single batch Gemini request
                 # that runs after crawling finishes.

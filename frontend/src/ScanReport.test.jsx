@@ -56,6 +56,40 @@ afterEach(() => {
 });
 
 describe("ScanReport", () => {
+  it("shows advisory keyboard observations for new reports", async () => {
+    const report = completed();
+    report.pages[0].keyboard_audit = {
+      status: "completed", stop_reason: "step_limit", steps: [
+        { selector: "button:nth-of-type(1)", label: "Submit", needs_indicator_review: true },
+      ],
+    };
+    api.getScan.mockResolvedValue(report);
+    render(<ScanReport scanId="abc" />);
+    expect(await screen.findByText("Keyboard navigation")).toBeTruthy();
+    expect(screen.getByText(/Tab stops observed: 1 · Indicator reviews: 1/)).toBeTruthy();
+    expect(screen.getByText(/Review focus indicator/)).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: /\/sample\/about/ }));
+    expect(screen.queryByText("Keyboard navigation")).toBeNull();
+  });
+  it("highlights saved element bounds and clears them when changing pages", async () => {
+    const report = completed();
+    report.pages[0].screenshot_metadata = { width: 1000, height: 2000, origin: { x: 0, y: 0 } };
+    report.pages[0].recommendations = { recommendations: [{ ...rec, affected_elements: [
+      { screenshot_bounds: { x: 100, y: 400, width: 200, height: 100 } },
+    ] }] };
+    api.getScan.mockResolvedValue(report);
+    render(<ScanReport scanId="abc" />);
+    fireEvent.click(await screen.findByRole("button", { name: "Highlight on screenshot" }));
+    const highlight = document.querySelector(".shot-highlight");
+    expect(highlight.style.left).toBe("10%");
+    expect(highlight.style.top).toBe("20%");
+    expect(highlight.style.width).toBe("20%");
+    fireEvent.click(screen.getByRole("button", { name: "Clear screenshot highlight" }));
+    expect(document.querySelector(".shot-highlight")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Highlight on screenshot" }));
+    fireEvent.click(screen.getByRole("button", { name: /\/sample\/about/ }));
+    expect(document.querySelector(".shot-highlight")).toBeNull();
+  });
   it("shows the score, findings, screenshot and AI analysis", async () => {
     api.getScan.mockResolvedValue(completed());
     render(<ScanReport scanId="abc" pollMs={10} />);

@@ -50,7 +50,7 @@ function ProgressView({ scan }) {
   );
 }
 
-function Finding({ rec }) {
+function Finding({ rec, selected, canHighlight, onHighlight }) {
   const selectors = rec.affected_selectors || [];
 
   return (
@@ -69,6 +69,12 @@ function Finding({ rec }) {
       <p>
         <strong>How to fix:</strong> {rec.recommendation}
       </p>
+
+      {canHighlight && (
+        <button type="button" className="secondary-button" aria-pressed={selected} onClick={onHighlight}>
+          {selected ? "Clear screenshot highlight" : "Highlight on screenshot"}
+        </button>
+      )}
 
       {selectors.length > 0 && (
         <details>
@@ -92,9 +98,78 @@ function Finding({ rec }) {
   );
 }
 
+function screenshotHighlights(rec, metadata) {
+  if (!metadata?.width || !metadata?.height) return [];
+  const origin = metadata.origin || { x: 0, y: 0 };
+  return (rec?.affected_elements || []).flatMap((element) => {
+    const rect = element.screenshot_bounds;
+    if (!rect) return [];
+    const left = Math.max(0, rect.x - origin.x);
+    const top = Math.max(0, rect.y - origin.y);
+    const right = Math.min(metadata.width, rect.x - origin.x + rect.width);
+    const bottom = Math.min(metadata.height, rect.y - origin.y + rect.height);
+    if (right <= left || bottom <= top) return [];
+    return [{
+      left: `${left / metadata.width * 100}%`,
+      top: `${top / metadata.height * 100}%`,
+      width: `${(right - left) / metadata.width * 100}%`,
+      height: `${(bottom - top) / metadata.height * 100}%`,
+    }];
+  });
+}
+
+function scrollToHighlight(shot) {
+  const first = shot?.querySelector(".shot-highlight");
+  if (first) shot.scrollTop = Math.max(0, first.offsetTop - 24);
+}
+
+const KEYBOARD_STOP = {
+  step_limit: "Stopped at the Tab limit.",
+  document_or_browser: "Focus returned to the document or browser.",
+  repeated_focus: "A previously visited element received focus again.",
+  check_error: "The check could not finish.",
+};
+
+function KeyboardPanel({ audit }) {
+  if (!audit) return null;
+  const steps = audit.steps || [];
+  const flagged = steps.filter((step) => step.needs_indicator_review).length;
+  return (
+    <details className="ai-panel keyboard-panel" open>
+      <summary>Keyboard navigation</summary>
+      <p className="muted">
+        Advisory Tab observations. The check looks for outlines and shadows while focused.
+        Other visual indicators and focus order need human review.
+      </p>
+      <p>Tab stops observed: {steps.length} · Indicator reviews: {flagged}</p>
+      <p className="muted">{KEYBOARD_STOP[audit.stop_reason]}</p>
+      {audit.error && <p>Check incomplete. {audit.error}</p>}
+      {steps.length > 0 && (
+        <ol className="keyboard-steps">
+          {steps.map((step, index) => (
+            <li key={`${step.selector}-${index}`}>
+              <strong>{step.label || step.tag}</strong>{" "}
+              {step.needs_indicator_review && <span>· Review focus indicator</span>}
+              <br /><code>{step.selector}</code>
+            </li>
+          ))}
+        </ol>
+      )}
+    </details>
+  );
+}
+
 function PagePanel({ page }) {
   const recs = page.recommendations?.recommendations || [];
   const vision = page.vision_ai || {};
+  const [selectedRule, setSelectedRule] = useState(null);
+  const shotRef = useRef(null);
+  const selectedRec = recs.find((rec) => rec.rule_id === selectedRule);
+  const highlights = screenshotHighlights(selectedRec, page.screenshot_metadata);
+
+  useEffect(() => {
+    if (selectedRule) scrollToHighlight(shotRef.current);
+  }, [selectedRule]);
 
   return (
     <section className="page-panel" aria-labelledby="page-heading">
@@ -108,16 +183,23 @@ function PagePanel({ page }) {
         <figure className="shot">
           {page.screenshot_url ? (
             <div
+              ref={shotRef}
               className="shot-scroll"
               tabIndex={0}
               role="group"
               aria-label="Page screenshot (scrollable)"
             >
-              <img
-                src={screenshotSrc(page.screenshot_url)}
-                alt={`Screenshot of ${page.url}`}
-                loading="lazy"
-              />
+              <div className="shot-image">
+                <img
+                  src={screenshotSrc(page.screenshot_url)}
+                  alt={`Screenshot of ${page.url}`}
+                  loading="lazy"
+                  onLoad={() => scrollToHighlight(shotRef.current)}
+                />
+                {highlights.map((style, index) => (
+                  <span key={index} className="shot-highlight" style={style} aria-hidden="true" />
+                ))}
+              </div>
             </div>
           ) : (
             <p className="muted">No screenshot was captured for this page.</p>
@@ -132,8 +214,18 @@ function PagePanel({ page }) {
           {recs.length === 0 ? (
             <p>axe-core found no violations on this page.</p>
           ) : (
-            recs.map((rec) => <Finding key={rec.rule_id} rec={rec} />)
+            recs.map((rec) => (
+              <Finding
+                key={rec.rule_id}
+                rec={rec}
+                selected={selectedRule === rec.rule_id}
+                canHighlight={Boolean(page.screenshot_url && screenshotHighlights(rec, page.screenshot_metadata).length)}
+                onHighlight={() => setSelectedRule((rule) => rule === rec.rule_id ? null : rec.rule_id)}
+              />
+            ))
           )}
+
+          <KeyboardPanel audit={page.keyboard_audit} />
 
           <details className="ai-panel" open>
             <summary>
@@ -333,7 +425,7 @@ function ScanReport({ scanId, pollMs = 2500 }) {
             </nav>
           )}
 
-          {page && <PagePanel page={page} />}
+          {page && <PagePanel key={page.url} page={page} />}
         </>
       )}
     </Shell>

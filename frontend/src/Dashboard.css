@@ -343,6 +343,15 @@
   background: #ffffff;
 }
 .shot-scroll img { display: block; width: 100%; height: auto; }
+.shot-image { position: relative; }
+.shot-highlight {
+  position: absolute;
+  pointer-events: none;
+  border: 3px solid #b00020;
+  box-shadow: 0 0 0 2px #ffffff, inset 0 0 0 1px #ffffff;
+  background: rgb(255 204 0 / 20%);
+  box-sizing: border-box;
+}
 
 .findings h3 { margin: 0 0 12px; }
 .count { background: var(--green-900); color: #ffffff; border-radius: 999px; padding: 1px 10px; font-size: 13px; margin-left: 6px; }
@@ -377,6 +386,9 @@
   margin-top: 20px;
 }
 .ai-panel summary { cursor: pointer; font-weight: 700; font-size: 16px; }
+.keyboard-steps { padding-left: 24px; }
+.keyboard-steps li { margin: 8px 0; overflow-wrap: anywhere; }
+.keyboard-steps code { font-size: 12px; }
 
 .markdown h4 { margin: 16px 0 6px; font-size: 15px; }
 .markdown p { margin: 8px 0; }
