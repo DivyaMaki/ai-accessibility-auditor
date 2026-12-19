@@ -1,0 +1,318 @@
+{
+  "version": 2,
+  "description": "Planted-defect ground truth for evaluating axe-core and Gemini.",
+  "categories": [
+    "color-only",
+    "empty-button",
+    "empty-link",
+    "focus-indicator",
+    "heading-structure",
+    "low-contrast",
+    "missing-alt",
+    "missing-landmarks",
+    "missing-lang",
+    "missing-title",
+    "small-target",
+    "small-text",
+    "unlabeled-form-field"
+  ],
+  "pages": [
+    {
+      "id": "missing-alt",
+      "path": "/eval/missing-alt.html",
+      "title": "Sample page",
+      "note": "One informative image without alternative text.",
+      "defects": [
+        {
+          "id": "missing-alt-1",
+          "category": "missing-alt",
+          "wcag": "1.1.1",
+          "axe_rules": [
+            "image-alt"
+          ],
+          "axe_expectation": "detect",
+          "jsdom_checkable": true,
+          "description": "The large banner image has no alt attribute.",
+          "evidence": "code"
+        }
+      ]
+    },
+    {
+      "id": "low-contrast",
+      "path": "/eval/low-contrast.html",
+      "title": "Sample page",
+      "note": "Body text far below 4.5:1.",
+      "defects": [
+        {
+          "id": "low-contrast-1",
+          "category": "low-contrast",
+          "wcag": "1.4.3",
+          "axe_rules": [
+            "color-contrast"
+          ],
+          "axe_expectation": "detect",
+          "jsdom_checkable": false,
+          "description": "Body paragraphs use #b5bdb8 on white (about 1.9:1).",
+          "evidence": "visual"
+        }
+      ]
+    },
+    {
+      "id": "placeholder-only",
+      "path": "/eval/placeholder-only.html",
+      "title": "Sample page",
+      "note": "Placeholders used instead of labels (axe may accept these).",
+      "defects": [
+        {
+          "id": "placeholder-only-1",
+          "category": "unlabeled-form-field",
+          "wcag": "1.3.1 / 3.3.2",
+          "axe_rules": [
+            "label"
+          ],
+          "axe_expectation": "uncertain",
+          "jsdom_checkable": true,
+          "description": "Form fields rely on placeholder text and have no label element.",
+          "evidence": "inferable"
+        }
+      ]
+    },
+    {
+      "id": "no-label",
+      "path": "/eval/no-label.html",
+      "title": "Sample page",
+      "note": "Input with no accessible name at all.",
+      "defects": [
+        {
+          "id": "no-label-1",
+          "category": "unlabeled-form-field",
+          "wcag": "1.3.1 / 3.3.2",
+          "axe_rules": [
+            "label"
+          ],
+          "axe_expectation": "detect",
+          "jsdom_checkable": true,
+          "description": "The email field has no label, placeholder or ARIA name.",
+          "evidence": "inferable"
+        }
+      ]
+    },
+    {
+      "id": "empty-link",
+      "path": "/eval/empty-link.html",
+      "title": "Sample page",
+      "note": "Icon link with no name.",
+      "defects": [
+        {
+          "id": "empty-link-1",
+          "category": "empty-link",
+          "wcag": "2.4.4 / 4.1.2",
+          "axe_rules": [
+            "link-name"
+          ],
+          "axe_expectation": "detect",
+          "jsdom_checkable": true,
+          "description": "An icon-only link has no text or accessible name.",
+          "evidence": "code"
+        }
+      ]
+    },
+    {
+      "id": "empty-button",
+      "path": "/eval/empty-button.html",
+      "title": "Sample page",
+      "note": "Icon button with no name.",
+      "defects": [
+        {
+          "id": "empty-button-1",
+          "category": "empty-button",
+          "wcag": "4.1.2",
+          "axe_rules": [
+            "button-name"
+          ],
+          "axe_expectation": "detect",
+          "jsdom_checkable": true,
+          "description": "An icon-only button has no text or accessible name.",
+          "evidence": "inferable"
+        }
+      ]
+    },
+    {
+      "id": "missing-lang",
+      "path": "/eval/missing-lang.html",
+      "title": "Sample page",
+      "note": "Structural: invisible in a screenshot.",
+      "defects": [
+        {
+          "id": "missing-lang-1",
+          "category": "missing-lang",
+          "wcag": "3.1.1",
+          "axe_rules": [
+            "html-has-lang"
+          ],
+          "axe_expectation": "detect",
+          "jsdom_checkable": true,
+          "description": "The html element has no lang attribute.",
+          "evidence": "code"
+        }
+      ]
+    },
+    {
+      "id": "missing-title",
+      "path": "/eval/missing-title.html",
+      "title": null,
+      "note": "Structural: invisible in a screenshot.",
+      "defects": [
+        {
+          "id": "missing-title-1",
+          "category": "missing-title",
+          "wcag": "2.4.2",
+          "axe_rules": [
+            "document-title"
+          ],
+          "axe_expectation": "detect",
+          "jsdom_checkable": true,
+          "description": "The page has no title element.",
+          "evidence": "code"
+        }
+      ]
+    },
+    {
+      "id": "heading-skip",
+      "path": "/eval/heading-skip.html",
+      "title": "Sample page",
+      "note": "Heading levels skipped (looks fine visually).",
+      "defects": [
+        {
+          "id": "heading-skip-1",
+          "category": "heading-structure",
+          "wcag": "1.3.1",
+          "axe_rules": [
+            "heading-order"
+          ],
+          "axe_expectation": "detect",
+          "jsdom_checkable": true,
+          "description": "Headings jump from h1 straight to h4.",
+          "evidence": "code"
+        }
+      ]
+    },
+    {
+      "id": "no-landmarks",
+      "path": "/eval/no-landmarks.html",
+      "title": "Sample page",
+      "note": "Structural: looks identical to a correct page.",
+      "defects": [
+        {
+          "id": "no-landmarks-1",
+          "category": "missing-landmarks",
+          "wcag": "1.3.1",
+          "axe_rules": [
+            "region",
+            "landmark-one-main"
+          ],
+          "axe_expectation": "detect",
+          "jsdom_checkable": true,
+          "description": "The page uses only div elements: no header, nav, main or footer landmarks.",
+          "evidence": "code"
+        }
+      ]
+    },
+    {
+      "id": "small-text",
+      "path": "/eval/small-text.html",
+      "title": "Sample page",
+      "note": "Visual defect axe cannot measure.",
+      "defects": [
+        {
+          "id": "small-text-1",
+          "category": "small-text",
+          "wcag": "1.4.4",
+          "axe_rules": [],
+          "axe_expectation": "none",
+          "jsdom_checkable": true,
+          "description": "Body text is set at 9px, too small to read comfortably.",
+          "evidence": "visual"
+        }
+      ]
+    },
+    {
+      "id": "color-only",
+      "path": "/eval/color-only.html",
+      "title": "Sample page",
+      "note": "Meaning conveyed by colour alone.",
+      "defects": [
+        {
+          "id": "color-only-1",
+          "category": "color-only",
+          "wcag": "1.4.1",
+          "axe_rules": [],
+          "axe_expectation": "none",
+          "jsdom_checkable": true,
+          "description": "Required fields are indicated by a red border only.",
+          "evidence": "visual"
+        }
+      ]
+    },
+    {
+      "id": "no-focus",
+      "path": "/eval/no-focus.html",
+      "title": "Sample page",
+      "note": "Invisible in a still screenshot; neither tool is expected to find it.",
+      "defects": [
+        {
+          "id": "no-focus-1",
+          "category": "focus-indicator",
+          "wcag": "2.4.7",
+          "axe_rules": [],
+          "axe_expectation": "none",
+          "jsdom_checkable": false,
+          "description": "CSS removes the focus outline from links, buttons and inputs.",
+          "evidence": "code"
+        }
+      ]
+    },
+    {
+      "id": "tiny-targets",
+      "path": "/eval/tiny-targets.html",
+      "title": "Sample page",
+      "note": "Named buttons that are too small to tap.",
+      "defects": [
+        {
+          "id": "tiny-targets-1",
+          "category": "small-target",
+          "wcag": "2.5.8",
+          "axe_rules": [
+            "target-size"
+          ],
+          "axe_expectation": "uncertain",
+          "jsdom_checkable": false,
+          "description": "Eight 14x14px buttons sit 2px apart.",
+          "evidence": "visual"
+        }
+      ]
+    },
+    {
+      "id": "clean-article",
+      "path": "/eval/clean-article.html",
+      "title": "Sample page",
+      "note": "Control: should produce no findings.",
+      "defects": []
+    },
+    {
+      "id": "clean-form",
+      "path": "/eval/clean-form.html",
+      "title": "Sample page",
+      "note": "Control: should produce no findings.",
+      "defects": []
+    }
+  ],
+  "changelog": [
+    "v2: replaced `visible_in_screenshot` with `evidence` (visual | inferable | code). The v1 flag wrongly treated missing alt text, empty links and skipped headings as visible. Changed after seeing v1 results (post hoc), on the principle of what a screenshot alone can establish."
+  ],
+  "evidence_types": {
+    "visual": "A screenshot alone can establish the defect (e.g. low contrast, tiny text).",
+    "inferable": "A screenshot suggests it, but an invisible ARIA name could hide the problem (a guess, not proof).",
+    "code": "Only the page code or accessibility tree can establish it (alt text, lang, headings...)."
+  }
+}

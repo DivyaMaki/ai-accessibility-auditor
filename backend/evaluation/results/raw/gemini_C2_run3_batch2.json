@@ -1,0 +1,53 @@
+{
+  "condition": "C2",
+  "run": 3,
+  "batch": 2,
+  "page_order": [
+    "no-focus",
+    "no-label",
+    "missing-lang",
+    "missing-alt"
+  ],
+  "models_configured": [
+    "gemini-3.5-flash",
+    "gemini-3.6-flash"
+  ],
+  "model_used": "gemini-3.5-flash",
+  "created": "2026-12-17T14:45:37.533587+00:00",
+  "raw_text": "{\"pages\": [{\"page_index\": 1, \"findings\": [{\"category\": \"ambiguous-link-text\", \"title\": \"Ambiguous link text\", \"evidence\": \"Links labeled 'First link' and 'Second link' do not describe their destination or purpose.\", \"confidence\": \"High\"}]}, {\"page_index\": 2, \"findings\": [{\"category\": \"unlabeled-form-field\", \"title\": \"Unlabeled email input field\", \"evidence\": \"The email input field has no associated label element, aria-label, or aria-labelledby attribute.\", \"confidence\": \"High\"}]}, {\"page_index\": 3, \"findings\": [{\"category\": \"missing-lang\", \"title\": \"Missing language attribute\", \"evidence\": \"The <html> element does not declare a lang attribute.\", \"confidence\": \"High\"}]}, {\"page_index\": 4, \"findings\": [{\"category\": \"missing-alt\", \"title\": \"Missing image text alternative\", \"evidence\": \"The <img> element on the page lacks an alt attribute.\", \"confidence\": \"High\"}]}]}",
+  "parsed": {
+    "no-focus": [
+      {
+        "category": "ambiguous-link-text",
+        "title": "Ambiguous link text",
+        "evidence": "Links labeled 'First link' and 'Second link' do not describe their destination or purpose.",
+        "confidence": "High"
+      }
+    ],
+    "no-label": [
+      {
+        "category": "unlabeled-form-field",
+        "title": "Unlabeled email input field",
+        "evidence": "The email input field has no associated label element, aria-label, or aria-labelledby attribute.",
+        "confidence": "High"
+      }
+    ],
+    "missing-lang": [
+      {
+        "category": "missing-lang",
+        "title": "Missing language attribute",
+        "evidence": "The <html> element does not declare a lang attribute.",
+        "confidence": "High"
+      }
+    ],
+    "missing-alt": [
+      {
+        "category": "missing-alt",
+        "title": "Missing image text alternative",
+        "evidence": "The <img> element on the page lacks an alt attribute.",
+        "confidence": "High"
+      }
+    ]
+  },
+  "missing": []
+}

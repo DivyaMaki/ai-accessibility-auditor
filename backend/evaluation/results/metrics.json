@@ -1,0 +1,575 @@
+{
+  "A": {
+    "runs": 1,
+    "precision": 1.0,
+    "precision_min": 1.0,
+    "precision_max": 1.0,
+    "recall": 0.6428571428571429,
+    "recall_min": 0.6428571428571429,
+    "recall_max": 0.6428571428571429,
+    "f1": 0.782608695652174,
+    "f1_min": 0.782608695652174,
+    "f1_max": 0.782608695652174,
+    "recall_visual": 0.25,
+    "recall_visual_min": 0.25,
+    "recall_visual_max": 0.25,
+    "recall_inferable": 0.6666666666666666,
+    "recall_inferable_min": 0.6666666666666666,
+    "recall_inferable_max": 0.6666666666666666,
+    "recall_code": 0.8571428571428571,
+    "recall_code_min": 0.8571428571428571,
+    "recall_code_max": 0.8571428571428571,
+    "tp": 9.0,
+    "fn": 5.0,
+    "fp": 0.0,
+    "clean_findings": 0.0,
+    "clean_pages_flagged": 0.0,
+    "clean_pages": 2,
+    "recall_ci": [
+      0.3876400468214042,
+      0.8365550926279727
+    ],
+    "stability": {
+      "missing-alt-1": {
+        "page": "missing-alt",
+        "category": "missing-alt",
+        "evidence": "code",
+        "found_in": 1
+      },
+      "low-contrast-1": {
+        "page": "low-contrast",
+        "category": "low-contrast",
+        "evidence": "visual",
+        "found_in": 1
+      },
+      "placeholder-only-1": {
+        "page": "placeholder-only",
+        "category": "unlabeled-form-field",
+        "evidence": "inferable",
+        "found_in": 0
+      },
+      "no-label-1": {
+        "page": "no-label",
+        "category": "unlabeled-form-field",
+        "evidence": "inferable",
+        "found_in": 1
+      },
+      "empty-link-1": {
+        "page": "empty-link",
+        "category": "empty-link",
+        "evidence": "code",
+        "found_in": 1
+      },
+      "empty-button-1": {
+        "page": "empty-button",
+        "category": "empty-button",
+        "evidence": "inferable",
+        "found_in": 1
+      },
+      "missing-lang-1": {
+        "page": "missing-lang",
+        "category": "missing-lang",
+        "evidence": "code",
+        "found_in": 1
+      },
+      "missing-title-1": {
+        "page": "missing-title",
+        "category": "missing-title",
+        "evidence": "code",
+        "found_in": 1
+      },
+      "heading-skip-1": {
+        "page": "heading-skip",
+        "category": "heading-structure",
+        "evidence": "code",
+        "found_in": 1
+      },
+      "no-landmarks-1": {
+        "page": "no-landmarks",
+        "category": "missing-landmarks",
+        "evidence": "code",
+        "found_in": 1
+      },
+      "small-text-1": {
+        "page": "small-text",
+        "category": "small-text",
+        "evidence": "visual",
+        "found_in": 0
+      },
+      "color-only-1": {
+        "page": "color-only",
+        "category": "color-only",
+        "evidence": "visual",
+        "found_in": 0
+      },
+      "no-focus-1": {
+        "page": "no-focus",
+        "category": "focus-indicator",
+        "evidence": "code",
+        "found_in": 0
+      },
+      "tiny-targets-1": {
+        "page": "tiny-targets",
+        "category": "small-target",
+        "evidence": "visual",
+        "found_in": 0
+      }
+    }
+  },
+  "B": {
+    "runs": 3,
+    "precision": 0.7916666666666666,
+    "precision_min": 0.75,
+    "precision_max": 0.875,
+    "recall": 0.4523809523809524,
+    "recall_min": 0.42857142857142855,
+    "recall_max": 0.5,
+    "f1": 0.5757575757575757,
+    "f1_min": 0.5454545454545454,
+    "f1_max": 0.6363636363636364,
+    "recall_visual": 0.8333333333333334,
+    "recall_visual_min": 0.75,
+    "recall_visual_max": 1.0,
+    "recall_inferable": 1.0,
+    "recall_inferable_min": 1.0,
+    "recall_inferable_max": 1.0,
+    "recall_code": 0.0,
+    "recall_code_min": 0.0,
+    "recall_code_max": 0.0,
+    "tp": 6.333333333333333,
+    "fn": 7.666666666666667,
+    "fp": 1.6666666666666667,
+    "clean_findings": 0.3333333333333333,
+    "clean_pages_flagged": 0.3333333333333333,
+    "clean_pages": 2,
+    "recall_ci": null,
+    "stability": {
+      "missing-alt-1": {
+        "page": "missing-alt",
+        "category": "missing-alt",
+        "evidence": "code",
+        "found_in": 0
+      },
+      "low-contrast-1": {
+        "page": "low-contrast",
+        "category": "low-contrast",
+        "evidence": "visual",
+        "found_in": 3
+      },
+      "placeholder-only-1": {
+        "page": "placeholder-only",
+        "category": "unlabeled-form-field",
+        "evidence": "inferable",
+        "found_in": 3
+      },
+      "no-label-1": {
+        "page": "no-label",
+        "category": "unlabeled-form-field",
+        "evidence": "inferable",
+        "found_in": 3
+      },
+      "empty-link-1": {
+        "page": "empty-link",
+        "category": "empty-link",
+        "evidence": "code",
+        "found_in": 0
+      },
+      "empty-button-1": {
+        "page": "empty-button",
+        "category": "empty-button",
+        "evidence": "inferable",
+        "found_in": 3
+      },
+      "missing-lang-1": {
+        "page": "missing-lang",
+        "category": "missing-lang",
+        "evidence": "code",
+        "found_in": 0
+      },
+      "missing-title-1": {
+        "page": "missing-title",
+        "category": "missing-title",
+        "evidence": "code",
+        "found_in": 0
+      },
+      "heading-skip-1": {
+        "page": "heading-skip",
+        "category": "heading-structure",
+        "evidence": "code",
+        "found_in": 0
+      },
+      "no-landmarks-1": {
+        "page": "no-landmarks",
+        "category": "missing-landmarks",
+        "evidence": "code",
+        "found_in": 0
+      },
+      "small-text-1": {
+        "page": "small-text",
+        "category": "small-text",
+        "evidence": "visual",
+        "found_in": 3
+      },
+      "color-only-1": {
+        "page": "color-only",
+        "category": "color-only",
+        "evidence": "visual",
+        "found_in": 3
+      },
+      "no-focus-1": {
+        "page": "no-focus",
+        "category": "focus-indicator",
+        "evidence": "code",
+        "found_in": 0
+      },
+      "tiny-targets-1": {
+        "page": "tiny-targets",
+        "category": "small-target",
+        "evidence": "visual",
+        "found_in": 1
+      }
+    }
+  },
+  "C": {
+    "runs": 3,
+    "precision": 0.9487179487179488,
+    "precision_min": 0.9230769230769231,
+    "precision_max": 1.0,
+    "recall": 0.8809523809523809,
+    "recall_min": 0.8571428571428571,
+    "recall_max": 0.9285714285714286,
+    "f1": 0.9135802469135803,
+    "f1_min": 0.888888888888889,
+    "f1_max": 0.962962962962963,
+    "recall_visual": 0.8333333333333334,
+    "recall_visual_min": 0.75,
+    "recall_visual_max": 1.0,
+    "recall_inferable": 1.0,
+    "recall_inferable_min": 1.0,
+    "recall_inferable_max": 1.0,
+    "recall_code": 0.8571428571428571,
+    "recall_code_min": 0.8571428571428571,
+    "recall_code_max": 0.8571428571428571,
+    "tp": 12.333333333333334,
+    "fn": 1.6666666666666667,
+    "fp": 0.6666666666666666,
+    "clean_findings": 0.0,
+    "clean_pages_flagged": 0.0,
+    "clean_pages": 2,
+    "recall_ci": null,
+    "stability": {
+      "missing-alt-1": {
+        "page": "missing-alt",
+        "category": "missing-alt",
+        "evidence": "code",
+        "found_in": 3
+      },
+      "low-contrast-1": {
+        "page": "low-contrast",
+        "category": "low-contrast",
+        "evidence": "visual",
+        "found_in": 3
+      },
+      "placeholder-only-1": {
+        "page": "placeholder-only",
+        "category": "unlabeled-form-field",
+        "evidence": "inferable",
+        "found_in": 3
+      },
+      "no-label-1": {
+        "page": "no-label",
+        "category": "unlabeled-form-field",
+        "evidence": "inferable",
+        "found_in": 3
+      },
+      "empty-link-1": {
+        "page": "empty-link",
+        "category": "empty-link",
+        "evidence": "code",
+        "found_in": 3
+      },
+      "empty-button-1": {
+        "page": "empty-button",
+        "category": "empty-button",
+        "evidence": "inferable",
+        "found_in": 3
+      },
+      "missing-lang-1": {
+        "page": "missing-lang",
+        "category": "missing-lang",
+        "evidence": "code",
+        "found_in": 3
+      },
+      "missing-title-1": {
+        "page": "missing-title",
+        "category": "missing-title",
+        "evidence": "code",
+        "found_in": 3
+      },
+      "heading-skip-1": {
+        "page": "heading-skip",
+        "category": "heading-structure",
+        "evidence": "code",
+        "found_in": 3
+      },
+      "no-landmarks-1": {
+        "page": "no-landmarks",
+        "category": "missing-landmarks",
+        "evidence": "code",
+        "found_in": 3
+      },
+      "small-text-1": {
+        "page": "small-text",
+        "category": "small-text",
+        "evidence": "visual",
+        "found_in": 3
+      },
+      "color-only-1": {
+        "page": "color-only",
+        "category": "color-only",
+        "evidence": "visual",
+        "found_in": 3
+      },
+      "no-focus-1": {
+        "page": "no-focus",
+        "category": "focus-indicator",
+        "evidence": "code",
+        "found_in": 0
+      },
+      "tiny-targets-1": {
+        "page": "tiny-targets",
+        "category": "small-target",
+        "evidence": "visual",
+        "found_in": 1
+      }
+    }
+  },
+  "C2": {
+    "runs": 3,
+    "precision": 1.0,
+    "precision_min": 1.0,
+    "precision_max": 1.0,
+    "recall": 0.9047619047619048,
+    "recall_min": 0.8571428571428571,
+    "recall_max": 0.9285714285714286,
+    "f1": 0.949667616334283,
+    "f1_min": 0.923076923076923,
+    "f1_max": 0.962962962962963,
+    "recall_visual": 0.9166666666666666,
+    "recall_visual_min": 0.75,
+    "recall_visual_max": 1.0,
+    "recall_inferable": 1.0,
+    "recall_inferable_min": 1.0,
+    "recall_inferable_max": 1.0,
+    "recall_code": 0.8571428571428571,
+    "recall_code_min": 0.8571428571428571,
+    "recall_code_max": 0.8571428571428571,
+    "tp": 12.666666666666666,
+    "fn": 1.3333333333333333,
+    "fp": 0.0,
+    "clean_findings": 0.0,
+    "clean_pages_flagged": 0.0,
+    "clean_pages": 2,
+    "recall_ci": null,
+    "stability": {
+      "missing-alt-1": {
+        "page": "missing-alt",
+        "category": "missing-alt",
+        "evidence": "code",
+        "found_in": 3
+      },
+      "low-contrast-1": {
+        "page": "low-contrast",
+        "category": "low-contrast",
+        "evidence": "visual",
+        "found_in": 3
+      },
+      "placeholder-only-1": {
+        "page": "placeholder-only",
+        "category": "unlabeled-form-field",
+        "evidence": "inferable",
+        "found_in": 3
+      },
+      "no-label-1": {
+        "page": "no-label",
+        "category": "unlabeled-form-field",
+        "evidence": "inferable",
+        "found_in": 3
+      },
+      "empty-link-1": {
+        "page": "empty-link",
+        "category": "empty-link",
+        "evidence": "code",
+        "found_in": 3
+      },
+      "empty-button-1": {
+        "page": "empty-button",
+        "category": "empty-button",
+        "evidence": "inferable",
+        "found_in": 3
+      },
+      "missing-lang-1": {
+        "page": "missing-lang",
+        "category": "missing-lang",
+        "evidence": "code",
+        "found_in": 3
+      },
+      "missing-title-1": {
+        "page": "missing-title",
+        "category": "missing-title",
+        "evidence": "code",
+        "found_in": 3
+      },
+      "heading-skip-1": {
+        "page": "heading-skip",
+        "category": "heading-structure",
+        "evidence": "code",
+        "found_in": 3
+      },
+      "no-landmarks-1": {
+        "page": "no-landmarks",
+        "category": "missing-landmarks",
+        "evidence": "code",
+        "found_in": 3
+      },
+      "small-text-1": {
+        "page": "small-text",
+        "category": "small-text",
+        "evidence": "visual",
+        "found_in": 2
+      },
+      "color-only-1": {
+        "page": "color-only",
+        "category": "color-only",
+        "evidence": "visual",
+        "found_in": 3
+      },
+      "no-focus-1": {
+        "page": "no-focus",
+        "category": "focus-indicator",
+        "evidence": "code",
+        "found_in": 0
+      },
+      "tiny-targets-1": {
+        "page": "tiny-targets",
+        "category": "small-target",
+        "evidence": "visual",
+        "found_in": 3
+      }
+    }
+  },
+  "D": {
+    "runs": 3,
+    "precision": 0.8809523809523809,
+    "precision_min": 0.8571428571428571,
+    "precision_max": 0.9285714285714286,
+    "recall": 0.8809523809523809,
+    "recall_min": 0.8571428571428571,
+    "recall_max": 0.9285714285714286,
+    "f1": 0.8809523809523809,
+    "f1_min": 0.8571428571428571,
+    "f1_max": 0.9285714285714286,
+    "recall_visual": 0.8333333333333334,
+    "recall_visual_min": 0.75,
+    "recall_visual_max": 1.0,
+    "recall_inferable": 1.0,
+    "recall_inferable_min": 1.0,
+    "recall_inferable_max": 1.0,
+    "recall_code": 0.8571428571428571,
+    "recall_code_min": 0.8571428571428571,
+    "recall_code_max": 0.8571428571428571,
+    "tp": 12.333333333333334,
+    "fn": 1.6666666666666667,
+    "fp": 1.6666666666666667,
+    "clean_findings": 0.3333333333333333,
+    "clean_pages_flagged": 0.3333333333333333,
+    "clean_pages": 2,
+    "recall_ci": null,
+    "stability": {
+      "missing-alt-1": {
+        "page": "missing-alt",
+        "category": "missing-alt",
+        "evidence": "code",
+        "found_in": 3
+      },
+      "low-contrast-1": {
+        "page": "low-contrast",
+        "category": "low-contrast",
+        "evidence": "visual",
+        "found_in": 3
+      },
+      "placeholder-only-1": {
+        "page": "placeholder-only",
+        "category": "unlabeled-form-field",
+        "evidence": "inferable",
+        "found_in": 3
+      },
+      "no-label-1": {
+        "page": "no-label",
+        "category": "unlabeled-form-field",
+        "evidence": "inferable",
+        "found_in": 3
+      },
+      "empty-link-1": {
+        "page": "empty-link",
+        "category": "empty-link",
+        "evidence": "code",
+        "found_in": 3
+      },
+      "empty-button-1": {
+        "page": "empty-button",
+        "category": "empty-button",
+        "evidence": "inferable",
+        "found_in": 3
+      },
+      "missing-lang-1": {
+        "page": "missing-lang",
+        "category": "missing-lang",
+        "evidence": "code",
+        "found_in": 3
+      },
+      "missing-title-1": {
+        "page": "missing-title",
+        "category": "missing-title",
+        "evidence": "code",
+        "found_in": 3
+      },
+      "heading-skip-1": {
+        "page": "heading-skip",
+        "category": "heading-structure",
+        "evidence": "code",
+        "found_in": 3
+      },
+      "no-landmarks-1": {
+        "page": "no-landmarks",
+        "category": "missing-landmarks",
+        "evidence": "code",
+        "found_in": 3
+      },
+      "small-text-1": {
+        "page": "small-text",
+        "category": "small-text",
+        "evidence": "visual",
+        "found_in": 3
+      },
+      "color-only-1": {
+        "page": "color-only",
+        "category": "color-only",
+        "evidence": "visual",
+        "found_in": 3
+      },
+      "no-focus-1": {
+        "page": "no-focus",
+        "category": "focus-indicator",
+        "evidence": "code",
+        "found_in": 0
+      },
+      "tiny-targets-1": {
+        "page": "tiny-targets",
+        "category": "small-target",
+        "evidence": "visual",
+        "found_in": 1
+      }
+    }
+  }
+}

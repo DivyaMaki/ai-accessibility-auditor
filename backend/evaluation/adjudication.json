@@ -1,0 +1,9 @@
+{
+  "accepted": [
+    {
+      "page": "no-focus",
+      "key": "ambiguous-link-text",
+      "reason": "Genuine unplanted defect: the page's links are literally named 'First link' and 'Second link'. Found by Gemini, missed by the answer key."
+    }
+  ]
+}

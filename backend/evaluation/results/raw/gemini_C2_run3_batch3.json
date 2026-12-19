@@ -1,0 +1,39 @@
+{
+  "condition": "C2",
+  "run": 3,
+  "batch": 3,
+  "page_order": [
+    "low-contrast",
+    "clean-form",
+    "clean-article",
+    "empty-button"
+  ],
+  "models_configured": [
+    "gemini-3.5-flash",
+    "gemini-3.6-flash"
+  ],
+  "model_used": "gemini-3.5-flash",
+  "created": "2026-12-17T14:47:55.325904+00:00",
+  "raw_text": "{\"pages\": [{\"page_index\": 1, \"findings\": [{\"category\": \"low-contrast\", \"title\": \"Insufficient text contrast\", \"evidence\": \"The body text under 'Our story' is rendered in very light grey text on a white background, violating minimum contrast ratios.\", \"confidence\": \"High\"}]}, {\"page_index\": 2, \"findings\": []}, {\"page_index\": 3, \"findings\": []}, {\"page_index\": 4, \"findings\": [{\"category\": \"empty-button\", \"title\": \"Button lacks accessible text\", \"evidence\": \"The star icon button contains no text content, aria-label, or title attribute, rendering it unannounced to screen readers.\", \"confidence\": \"High\"}]}]}",
+  "parsed": {
+    "low-contrast": [
+      {
+        "category": "low-contrast",
+        "title": "Insufficient text contrast",
+        "evidence": "The body text under 'Our story' is rendered in very light grey text on a white background, violating minimum contrast ratios.",
+        "confidence": "High"
+      }
+    ],
+    "clean-form": [],
+    "clean-article": [],
+    "empty-button": [
+      {
+        "category": "empty-button",
+        "title": "Button lacks accessible text",
+        "evidence": "The star icon button contains no text content, aria-label, or title attribute, rendering it unannounced to screen readers.",
+        "confidence": "High"
+      }
+    ]
+  },
+  "missing": []
+}

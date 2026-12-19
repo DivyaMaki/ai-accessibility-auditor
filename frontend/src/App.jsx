@@ -1,8 +1,10 @@
 
 import { useEffect, useState } from "react";
 import "./App.css";
-
-function App() {
+import SampleWebsite from "./SampleWebsite";
+import Dashboard from "./Dashboard";
+import ScanReport from "./ScanReport";
+function HealthPage() {
   const [backendStatus, setBackendStatus] = useState("Checking...");
   const [error, setError] = useState("");
 
@@ -38,6 +40,26 @@ function App() {
       </div>
     </div>
   );
+}
+
+function App() {
+  const path = window.location.pathname;
+
+  const reportMatch = path.match(/^\/dashboard\/scans\/([^/]+)\/?$/);
+
+  if (reportMatch) {
+    return <ScanReport scanId={reportMatch[1]} />;
+  }
+
+  if (path === "/dashboard" || path === "/dashboard/") {
+    return <Dashboard />;
+  }
+
+  if (path.startsWith("/sample")) {
+    return <SampleWebsite />;
+  }
+
+  return <HealthPage />;
 }
 
 export default App;

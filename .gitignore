@@ -2,15 +2,22 @@
 __pycache__/
 *.pyc
 .venv/
+.pytest_cache/
 .env
+!.env.example
 
 # Node
 node_modules/
 dist/
 
-# IDE
+# IDE / OS
 .vscode/
+.DS_Store
 
-# Generated reports
+# Generated at runtime (the evaluation's results/ ARE committed on purpose)
+backend/screenshots/
+backend/reports/
+backend/logs/
+frontend/preview.log
 test-reports/*
 !test-reports/.gitkeep

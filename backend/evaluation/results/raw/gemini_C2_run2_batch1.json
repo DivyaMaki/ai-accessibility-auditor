@@ -1,0 +1,53 @@
+{
+  "condition": "C2",
+  "run": 2,
+  "batch": 1,
+  "page_order": [
+    "no-focus",
+    "color-only",
+    "missing-title",
+    "tiny-targets"
+  ],
+  "models_configured": [
+    "gemini-3.5-flash",
+    "gemini-3.6-flash"
+  ],
+  "model_used": "gemini-3.5-flash",
+  "created": "2026-12-17T14:39:16.986245+00:00",
+  "raw_text": "{\"pages\": [{\"page_index\": 1, \"findings\": [{\"category\": \"ambiguous-link-text\", \"title\": \"Ambiguous link text\", \"evidence\": \"Links are titled 'First link' and 'Second link', which fail to describe their purpose or destination.\", \"confidence\": \"High\"}]}, {\"page_index\": 2, \"findings\": [{\"category\": \"color-only\", \"title\": \"Required fields indicated by color alone\", \"evidence\": \"Instruction states 'Fields shown with a red border are required', using border color as the sole indicator of mandatory fields.\", \"confidence\": \"High\"}]}, {\"page_index\": 3, \"findings\": [{\"category\": \"missing-title\", \"title\": \"Missing page title\", \"evidence\": \"The page HTML has an empty <title> tag, confirmed by the DOM context and automated findings.\", \"confidence\": \"High\"}]}, {\"page_index\": 4, \"findings\": [{\"category\": \"small-target\", \"title\": \"Small interactive targets\", \"evidence\": \"The 8 action buttons in the toolbar are very small square controls that are difficult to accurately target.\", \"confidence\": \"High\"}]}]}",
+  "parsed": {
+    "no-focus": [
+      {
+        "category": "ambiguous-link-text",
+        "title": "Ambiguous link text",
+        "evidence": "Links are titled 'First link' and 'Second link', which fail to describe their purpose or destination.",
+        "confidence": "High"
+      }
+    ],
+    "color-only": [
+      {
+        "category": "color-only",
+        "title": "Required fields indicated by color alone",
+        "evidence": "Instruction states 'Fields shown with a red border are required', using border color as the sole indicator of mandatory fields.",
+        "confidence": "High"
+      }
+    ],
+    "missing-title": [
+      {
+        "category": "missing-title",
+        "title": "Missing page title",
+        "evidence": "The page HTML has an empty <title> tag, confirmed by the DOM context and automated findings.",
+        "confidence": "High"
+      }
+    ],
+    "tiny-targets": [
+      {
+        "category": "small-target",
+        "title": "Small interactive targets",
+        "evidence": "The 8 action buttons in the toolbar are very small square controls that are difficult to accurately target.",
+        "confidence": "High"
+      }
+    ]
+  },
+  "missing": []
+}

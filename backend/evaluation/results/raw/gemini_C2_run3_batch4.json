@@ -1,0 +1,53 @@
+{
+  "condition": "C2",
+  "run": 3,
+  "batch": 4,
+  "page_order": [
+    "placeholder-only",
+    "heading-skip",
+    "no-landmarks",
+    "missing-title"
+  ],
+  "models_configured": [
+    "gemini-3.5-flash",
+    "gemini-3.6-flash"
+  ],
+  "model_used": "gemini-3.5-flash",
+  "created": "2026-12-17T14:49:19.346059+00:00",
+  "raw_text": "{\"pages\": [{\"page_index\": 1, \"findings\": [{\"category\": \"unlabeled-form-field\", \"title\": \"Form fields rely on placeholder text without labels\", \"evidence\": \"The 'Your name' and 'Email address' text inputs have no visual or programmatic labels (labels array is empty, ariaLabel is null), relying only on placeholder text.\", \"confidence\": \"High\"}]}, {\"page_index\": 2, \"findings\": [{\"category\": \"heading-structure\", \"title\": \"Heading structure skips levels from H1 to H4\", \"evidence\": \"The page hierarchy jumps directly from H1 ('Guide') to H4 ('Pricing details' and 'Support') without H2 or H3 heading elements.\", \"confidence\": \"High\"}]}, {\"page_index\": 3, \"findings\": [{\"category\": \"missing-landmarks\", \"title\": \"Page has no HTML landmarks\", \"evidence\": \"The DOM context contains an empty array for landmarks, and automated findings confirm page content is not enclosed in landmark regions such as main, nav, header, or footer.\", \"confidence\": \"High\"}]}, {\"page_index\": 4, \"findings\": [{\"category\": \"missing-title\", \"title\": \"Document title is empty\", \"evidence\": \"The DOM context title property is an empty string and Axe reported a document-title violation.\", \"confidence\": \"High\"}]}]}",
+  "parsed": {
+    "placeholder-only": [
+      {
+        "category": "unlabeled-form-field",
+        "title": "Form fields rely on placeholder text without labels",
+        "evidence": "The 'Your name' and 'Email address' text inputs have no visual or programmatic labels (labels array is empty, ariaLabel is null), relying only on placeholder text.",
+        "confidence": "High"
+      }
+    ],
+    "heading-skip": [
+      {
+        "category": "heading-structure",
+        "title": "Heading structure skips levels from H1 to H4",
+        "evidence": "The page hierarchy jumps directly from H1 ('Guide') to H4 ('Pricing details' and 'Support') without H2 or H3 heading elements.",
+        "confidence": "High"
+      }
+    ],
+    "no-landmarks": [
+      {
+        "category": "missing-landmarks",
+        "title": "Page has no HTML landmarks",
+        "evidence": "The DOM context contains an empty array for landmarks, and automated findings confirm page content is not enclosed in landmark regions such as main, nav, header, or footer.",
+        "confidence": "High"
+      }
+    ],
+    "missing-title": [
+      {
+        "category": "missing-title",
+        "title": "Document title is empty",
+        "evidence": "The DOM context title property is an empty string and Axe reported a document-title violation.",
+        "confidence": "High"
+      }
+    ]
+  },
+  "missing": []
+}

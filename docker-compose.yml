@@ -1,0 +1,48 @@
+# Run everything locally:   docker compose up --build
+# Dashboard: http://localhost:8080/dashboard     API docs: http://localhost:8000/docs
+#
+# To scan the bundled sample site from inside the stack use  http://frontend/sample
+# (containers reach each other by service name).
+
+services:
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand({ ping: 1 })"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    shm_size: "1gb"                 # Chromium needs more shared memory than the default
+    environment:
+      MONGO_URI: mongodb://mongo:27017/
+      ALLOWED_ORIGINS: http://localhost:8080
+      ALLOW_PRIVATE_URLS: "true"    # set to "false" on any public deployment
+      DISABLE_AI: ${DISABLE_AI:-false}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash}
+      GEMINI_FALLBACK_MODELS: ${GEMINI_FALLBACK_MODELS:-gemini-3.6-flash}
+      GEMINI_TIMEOUT_SECONDS: ${GEMINI_TIMEOUT_SECONDS:-240}
+    ports:
+      - "8000:8000"
+    volumes:
+      - screenshots:/app/screenshots
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:8000
+    ports:
+      - "8080:80"
+
+volumes:
+  mongo-data:
+  screenshots:

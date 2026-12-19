@@ -1,0 +1,53 @@
+{
+  "condition": "C2",
+  "run": 2,
+  "batch": 3,
+  "page_order": [
+    "no-landmarks",
+    "empty-link",
+    "small-text",
+    "placeholder-only"
+  ],
+  "models_configured": [
+    "gemini-3.5-flash",
+    "gemini-3.6-flash"
+  ],
+  "model_used": "gemini-3.5-flash",
+  "created": "2026-12-17T14:41:52.903316+00:00",
+  "raw_text": "{\"pages\": [{\"page_index\": 1, \"findings\": [{\"category\": \"missing-landmarks\", \"title\": \"Missing landmark regions\", \"evidence\": \"The page DOM context shows no landmark regions (empty landmarks array), and automated findings report that page content is not contained by landmarks and missing a main landmark.\", \"confidence\": \"High\"}]}, {\"page_index\": 2, \"findings\": [{\"category\": \"empty-link\", \"title\": \"Link missing accessible text\", \"evidence\": \"The icon link button with a star graphic has empty text content (\\\" \\\") and no accessible name or ARIA label.\", \"confidence\": \"High\"}]}, {\"page_index\": 3, \"findings\": [{\"category\": \"small-text\", \"title\": \"Body text is too small to read comfortably\", \"evidence\": \"The paragraph text under the 'Terms' heading is displayed in an extremely small font size relative to standard readable body text.\", \"confidence\": \"High\"}]}, {\"page_index\": 4, \"findings\": [{\"category\": \"unlabeled-form-field\", \"title\": \"Form inputs lack accessible labels\", \"evidence\": \"The 'Your name' and 'Email address' text inputs use placeholder text instead of programmatic <label> elements or aria-label attributes.\", \"confidence\": \"High\"}]}]}",
+  "parsed": {
+    "no-landmarks": [
+      {
+        "category": "missing-landmarks",
+        "title": "Missing landmark regions",
+        "evidence": "The page DOM context shows no landmark regions (empty landmarks array), and automated findings report that page content is not contained by landmarks and missing a main landmark.",
+        "confidence": "High"
+      }
+    ],
+    "empty-link": [
+      {
+        "category": "empty-link",
+        "title": "Link missing accessible text",
+        "evidence": "The icon link button with a star graphic has empty text content (\" \") and no accessible name or ARIA label.",
+        "confidence": "High"
+      }
+    ],
+    "small-text": [
+      {
+        "category": "small-text",
+        "title": "Body text is too small to read comfortably",
+        "evidence": "The paragraph text under the 'Terms' heading is displayed in an extremely small font size relative to standard readable body text.",
+        "confidence": "High"
+      }
+    ],
+    "placeholder-only": [
+      {
+        "category": "unlabeled-form-field",
+        "title": "Form inputs lack accessible labels",
+        "evidence": "The 'Your name' and 'Email address' text inputs use placeholder text instead of programmatic <label> elements or aria-label attributes.",
+        "confidence": "High"
+      }
+    ]
+  },
+  "missing": []
+}

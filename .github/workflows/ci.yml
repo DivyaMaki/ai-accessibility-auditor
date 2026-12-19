@@ -1,0 +1,110 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Static checks (catches undefined names that py_compile misses)
+        run: python -m pyflakes *.py services evaluation tests
+      - name: Run tests
+        run: python -m pytest -q
+
+  frontend:
+    name: Frontend lint, tests, build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+
+  benchmark:
+    name: Benchmark gate (axe-core vs answer key)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - name: Build the frontend (it serves the evaluation pages)
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+      - name: Install backend and Chromium
+        working-directory: backend
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Serve the built frontend
+        working-directory: frontend
+        run: |
+          nohup npx vite preview --port 4173 > preview.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -fs http://localhost:4173/eval/index.html > /dev/null && exit 0
+            sleep 1
+          done
+          cat preview.log
+          exit 1
+      - name: Run the benchmark's axe-core arm (no Gemini, no secrets)
+        working-directory: backend
+        run: python -m evaluation.run_eval check --base-url http://localhost:4173
+      - name: Keep the evidence if it failed
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-evidence
+          path: |
+            backend/evaluation/results/collected.json
+            backend/evaluation/results/screenshots
+            frontend/preview.log
+
+  docker:
+    name: Docker images build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build backend image
+        run: docker build -t auditor-backend ./backend
+      - name: Build frontend image
+        run: docker build -t auditor-frontend ./frontend

@@ -1,0 +1,52 @@
+{
+  "condition": "C",
+  "run": 2,
+  "batch": 3,
+  "page_order": [
+    "no-landmarks",
+    "empty-link",
+    "small-text",
+    "placeholder-only"
+  ],
+  "models_configured": [
+    "gemini-3.5-flash",
+    "gemini-3.6-flash"
+  ],
+  "created": "2026-12-09T09:19:04.063110+00:00",
+  "raw_text": "{\"pages\": [{\"page_index\": 1, \"findings\": [{\"category\": \"missing-landmarks\", \"title\": \"Missing landmark regions\", \"evidence\": \" automated accessibility testing reported that page content is not contained in standard landmark regions and there is no main landmark on the page.\", \"confidence\": \"High\"}]}, {\"page_index\": 2, \"findings\": [{\"category\": \"empty-link\", \"title\": \"Link missing accessible text\", \"evidence\": \"The star button link (.btn) contains no text or accessible name (text is empty in HTML DOM and flagged by Axe link-name rule).\", \"confidence\": \"High\"}]}, {\"page_index\": 3, \"findings\": [{\"category\": \"small-text\", \"title\": \"Body text is too small\", \"evidence\": \"The terms and conditions paragraph text below the 'Terms' heading is rendered in a very small font size that is difficult to read comfortably.\", \"confidence\": \"High\"}]}, {\"page_index\": 4, \"findings\": [{\"category\": \"unlabeled-form-field\", \"title\": \"Form inputs lack labels\", \"evidence\": \"The 'Your name' and 'Email address' text inputs rely solely on placeholder text and have no associated <label> elements.\", \"confidence\": \"High\"}]}]}",
+  "parsed": {
+    "no-landmarks": [
+      {
+        "category": "missing-landmarks",
+        "title": "Missing landmark regions",
+        "evidence": " automated accessibility testing reported that page content is not contained in standard landmark regions and there is no main landmark on the page.",
+        "confidence": "High"
+      }
+    ],
+    "empty-link": [
+      {
+        "category": "empty-link",
+        "title": "Link missing accessible text",
+        "evidence": "The star button link (.btn) contains no text or accessible name (text is empty in HTML DOM and flagged by Axe link-name rule).",
+        "confidence": "High"
+      }
+    ],
+    "small-text": [
+      {
+        "category": "small-text",
+        "title": "Body text is too small",
+        "evidence": "The terms and conditions paragraph text below the 'Terms' heading is rendered in a very small font size that is difficult to read comfortably.",
+        "confidence": "High"
+      }
+    ],
+    "placeholder-only": [
+      {
+        "category": "unlabeled-form-field",
+        "title": "Form inputs lack labels",
+        "evidence": "The 'Your name' and 'Email address' text inputs rely solely on placeholder text and have no associated <label> elements.",
+        "confidence": "High"
+      }
+    ]
+  },
+  "missing": []
+}

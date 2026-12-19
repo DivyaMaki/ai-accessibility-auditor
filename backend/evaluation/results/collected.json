@@ -1,0 +1,1527 @@
+{
+  "meta": {
+    "collected_at": "2026-12-14T17:34:12.552784+00:00",
+    "base_url": "http://localhost:5173",
+    "axe_core_version": "4.14.1",
+    "chromium_version": "156.0.8078.4",
+    "viewport": "1440x900"
+  },
+  "pages": [
+    {
+      "id": "missing-alt",
+      "url": "http://localhost:5173/eval/missing-alt.html",
+      "screenshot": "screenshots/missing-alt.png",
+      "dom_context": {
+        "title": "Sample page",
+        "lang": "en",
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Welcome"
+          },
+          {
+            "tag": "H2",
+            "text": "Our approach"
+          }
+        ],
+        "links": [
+          {
+            "text": "ACME STUDIO",
+            "href": "http://localhost:5173/eval/index.html"
+          },
+          {
+            "text": "Home",
+            "href": "http://localhost:5173/eval/index.html"
+          },
+          {
+            "text": "About",
+            "href": "http://localhost:5173/eval/index.html"
+          }
+        ],
+        "images": [
+          {
+            "src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27640%27%20height%3D%27240%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%232b5545%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23c99b6b%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27640%27%20height%3D%27240%27%20fill%3D%27url%28%23g%29%27/%3E%3Ccircle%20cx%3D%27448.0%27%20cy%3D%2796.0%27%20r%3D%2752.8%27%20fill%3D%27white%27%20fill-opacity%3D%270.55%27/%3E%3C/svg%3E",
+            "alt": null
+          }
+        ],
+        "formFields": [],
+        "buttons": [],
+        "landmarks": [
+          {
+            "tag": "header",
+            "role": null,
+            "ariaLabel": null
+          },
+          {
+            "tag": "nav",
+            "role": null,
+            "ariaLabel": "Main"
+          },
+          {
+            "tag": "main",
+            "role": null,
+            "ariaLabel": null
+          },
+          {
+            "tag": "footer",
+            "role": null,
+            "ariaLabel": null
+          }
+        ]
+      },
+      "axe": {
+        "violations": [
+          {
+            "id": "image-alt",
+            "impact": "critical",
+            "description": "Ensure <img> elements have alternative text or a role of none or presentation",
+            "help": "Images must have alternative text",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI",
+            "tags": [
+              "cat.text-alternatives",
+              "wcag2a",
+              "wcag111",
+              "section508",
+              "section508.22.a",
+              "TTv5",
+              "TT7.a",
+              "TT7.b",
+              "EN-301-549",
+              "EN-9.1.1.1",
+              "ACT",
+              "RGAAv4",
+              "RGAA-1.1.1"
+            ],
+            "affectedElements": [
+              {
+                "html": "<img class=\"hero\" src=\"data:image/svg+xml;u...\" width=\"640\" height=\"240\">",
+                "target": [
+                  "img"
+                ],
+                "failureSummary": "Fix any of the following:\n  Element does not have an alt attribute\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+              }
+            ],
+            "severity": "Critical"
+          }
+        ],
+        "violationCount": 1,
+        "passedCount": 28,
+        "incompleteCount": 0
+      }
+    },
+    {
+      "id": "low-contrast",
+      "url": "http://localhost:5173/eval/low-contrast.html",
+      "screenshot": "screenshots/low-contrast.png",
+      "dom_context": {
+        "title": "Sample page",
+        "lang": "en",
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Our story"
+          },
+          {
+            "tag": "H2",
+            "text": "Our approach"
+          }
+        ],
+        "links": [
+          {
+            "text": "ACME STUDIO",
+            "href": "http://localhost:5173/eval/index.html"
+          },
+          {
+            "text": "Home",
+            "href": "http://localhost:5173/eval/index.html"
+          },
+          {
+            "text": "About",
+            "href": "http://localhost:5173/eval/index.html"
+          }
+        ],
+        "images": [],
+        "formFields": [],
+        "buttons": [],
+        "landmarks": [
+          {
+            "tag": "header",
+            "role": null,
+            "ariaLabel": null
+          },
+          {
+            "tag": "nav",
+            "role": null,
+            "ariaLabel": "Main"
+          },
+          {
+            "tag": "main",
+            "role": null,
+            "ariaLabel": null
+          },
+          {
+            "tag": "footer",
+            "role": null,
+            "ariaLabel": null
+          }
+        ]
+      },
+      "axe": {
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+            "tags": [
+              "cat.color",
+              "wcag2aa",
+              "wcag143",
+              "TTv5",
+              "TT13.c",
+              "EN-301-549",
+              "EN-9.1.4.3",
+              "ACT",
+              "RGAAv4",
+              "RGAA-3.2.1"
+            ],
+            "affectedElements": [
+              {
+                "html": "<p style=\"color:#b5bdb8\">We started as a small team with a simple idea: make everyday things easier to use. Over the years we have grown, but we still build everything with the same care.</p>",
+                "target": [
+                  "main > p:nth-child(2)"
+                ],
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 1.92 (foreground color: #b5bdb8, background color: #ffffff, font size: 12.8pt (17px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "html": "<p style=\"color:#b5bdb8\">Today our team spans three countries, and we still meet every Friday to share what we have learned that week.</p>",
+                "target": [
+                  "p:nth-child(3)"
+                ],
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 1.92 (foreground color: #b5bdb8, background color: #ffffff, font size: 12.8pt (17px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "severity": "High"
+          }
+        ],
+        "violationCount": 1,
+        "passedCount": 27,
+        "incompleteCount": 0
+      }
+    },
+    {
+      "id": "placeholder-only",
+      "url": "http://localhost:5173/eval/placeholder-only.html",
+      "screenshot": "screenshots/placeholder-only.png",
+      "dom_context": {
+        "title": "Sample page",
+        "lang": "en",
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Contact us"
+          }
+        ],
+        "links": [
+          {
+            "text": "ACME STUDIO",
+            "href": "http://localhost:5173/eval/index.html"
+          },
+          {
+            "text": "Home",
+            "href": "http://localhost:5173/eval/index.html"
+          },
+          {
+            "text": "About",
+            "href": "http://localhost:5173/eval/index.html"
+          }
+        ],
+        "images": [],
+        "formFields": [
+          {
+            "tag": "INPUT",
+            "type": "text",
+            "placeholder": "Your name",
+            "id": "",
+            "ariaLabel": null,
+            "labels": []
+          },
+          {
+            "tag": "INPUT",
+            "type": "email",
+            "placeholder": "Email address",
+            "id": "",
+            "ariaLabel": null,
+            "labels": []
+          }
+        ],
+        "buttons": [
+          {
+            "tag": "BUTTON",
+            "text": "Send message",
+            "ariaLabel": null,
+            "title": null
+          }
+        ],
+        "landmarks": [
+          {
+            "tag": "header",
+            "role": null,
+            "ariaLabel": null
+          },
+          {
+            "tag": "nav",
+            "role": null,
+            "ariaLabel": "Main"
+          },
+          {
+            "tag": "main",
+            "role": null,
+            "ariaLabel": null
+          },
+          {
+            "tag": "footer",
+            "role": null,
+            "ariaLabel": null
+          }
+        ]
+      },
+      "axe": {
+        "violations": [],
+        "violationCount": 0,
+        "passedCount": 31,
+        "incompleteCount": 0
+      }
+    },
+    {
+      "id": "no-label",
+      "url": "http://localhost:5173/eval/no-label.html",
+      "screenshot": "screenshots/no-label.png",
+      "dom_context": {
+        "title": "Sample page",
+        "lang": "en",
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Newsletter"
+          }
+        ],
+        "links": [
+          {
+            "text": "ACME STUDIO",
+            "href": "http://localhost:5173/eval/index.html"
+          },
+          {
+            "text": "Home",
+            "href": "http://localhost:5173/eval/index.html"
+          },
+          {
+            "text": "About",
+            "href": "http://localhost:5173/eval/index.html"
+          }
+        ],
+        "images": [],
+        "formFields": [
+          {
+            "tag": "INPUT",
+            "type": "email",
+            "placeholder": null,
+            "id": "",
+            "ariaLabel": null,
+            "labels": []
+          }
+        ],
+        "buttons": [
+          {
+            "tag": "BUTTON",
+            "text": "Subscribe",
+            "ariaLabel": null,
+            "title": null
+          }
+        ],
+        "landmarks": [
+          {
+            "tag": "header",
+            "role": null,
+            "ariaLabel": null
+          },
+          {
+            "tag": "nav",
+            "role": null,
+            "ariaLabel": "Main"
+          },
+          {
+            "tag": "main",
+            "role": null,
+            "ariaLabel": null
+          },
+          {
+            "tag": "footer",
+            "role": null,
+            "ariaLabel": null
+          }
+        ]
+      },
+      "axe": {
+        "violations": [
+          {
+            "id": "label",
+            "impact": "critical",
+            "description": "Ensure every form element has a label",
+            "help": "Form elements must have labels",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label?application=axeAPI",
+            "tags": [
+              "cat.forms",
+              "wcag2a",
+              "wcag412",
+              "section508",
+              "section508.22.n",
+              "TTv5",
+              "TT5.c",
+              "EN-301-549",
+              "EN-9.4.1.2",
+              "ACT",
+              "RGAAv4",
+              "RGAA-11.1.1"
+            ],
+            "affectedElements": [
+              {
+                "html": "<input type=\"email\" style=\"display:block;margin:10px 0\">",
+                "target": [
+                  "input"
+                ],
+                "failureSummary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+              }
+            ],
+            "severity": "Critical"
+          }
+        ],
+        "violationCount": 1,
+        "passedCount": 30,
+        "incompleteCount": 0
+      }
+    },
+    {
+      "id": "empty-link",
+      "url": "http://localhost:5173/eval/empty-link.html",
+      "screenshot": "screenshots/empty-link.png",
+      "dom_context": {
+        "title": "Sample page",
+        "lang": "en",
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Follow us"
+          },
+          {
+            "tag": "H2",
+            "text": "Our approach"
+          }
+        ],
+        "links": [
+          {
+            "text": "ACME STUDIO",
+            "href": "http://localhost:5173/eval/index.html"
+          },
+          {
+            "text": "Home",
+            "href": "http://localhost:5173/eval/index.html"
+          },
+          {
+            "text": "About",
+            "href": "http://localhost:5173/eval/index.html"
+          },
+          {
+            "text": "",
+            "href": "http://localhost:5173/eval/index.html"
+          }
+        ],
+        "images": [],
+        "formFields": [],
+        "buttons": [],
+        "landmarks": [
+          {
+            "tag": "header",
+            "role": null,
+            "ariaLabel": null
+          },
+          {
+            "tag": "nav",
+            "role": null,
+            "ariaLabel": "Main"
+          },
+          {
+            "tag": "main",
+            "role": null,
+            "ariaLabel": null
+          },
+          {
+            "tag": "footer",
+            "role": null,
+            "ariaLabel": null
+          }
+        ]
+      },
+      "axe": {
+        "violations": [
+          {
+            "id": "link-name",
+            "impact": "serious",
+            "description": "Ensure links have discernible text",
+            "help": "Links must have discernible text",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+            "tags": [
+              "cat.name-role-value",
+              "wcag2a",
+              "wcag244",
+              "wcag412",
+              "section508",
+              "section508.22.a",
+              "TTv5",
+              "TT6.a",
+              "EN-301-549",
+              "EN-9.2.4.4",
+              "EN-9.4.1.2",
+              "ACT",
+              "RGAAv4",
+              "RGAA-6.2.1"
+            ],
+            "affectedElements": [
+              {
+                "html": "<a class=\"btn\" href=\"/eval/index.html\" style=\"display:inline-block;text-decoration:none\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\"><path d=\"M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z\" fill=\"currentColor\"></path></svg></a>",
+                "target": [
+                  ".btn"
+                ],
+                "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+              }
+            ],
+            "severity": "High"
+          }
+        ],
+        "violationCount": 1,
+        "passedCount": 27,
+        "incompleteCount": 0
+      }
+    },
+    {
+      "id": "empty-button",
+      "url": "http://localhost:5173/eval/empty-button.html",
+      "screenshot": "screenshots/empty-button.png",
+      "dom_context": {
+        "title": "Sample page",
+        "lang": "en",
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Favourites"
+          },
+          {
+            "tag": "H2",
+            "text": "Our approach"
+          }
+        ],
+        "links": [
+          {
+            "text": "ACME STUDIO",
+            "href": "http://localhost:5173/eval/index.html"
+          },
+          {
+            "text": "Home",
+            "href": "http://localhost:5173/eval/index.html"
+          },
+          {
+            "text": "About",
+            "href": "http://localhost:5173/eval/index.html"
+          }
+        ],
+        "images": [],
+        "formFields": [],
+        "buttons": [
+          {
+            "tag": "BUTTON",
+            "text": "",
+            "ariaLabel": null,
+            "title": null
+          }
+        ],
+        "landmarks": [
+          {
+            "tag": "header",
+            "role": null,
+            "ariaLabel": null
+          },
+          {
+            "tag": "nav",
+            "role": null,
+            "ariaLabel": "Main"
+          },
+          {
+            "tag": "main",
+            "role": null,
+            "ariaLabel": null
+          },
+          {
+            "tag": "footer",
+            "role": null,
+            "ariaLabel": null
+          }
+        ]
+      },
+      "axe": {
+        "violations": [
+          {
+            "id": "button-name",
+            "impact": "critical",
+            "description": "Ensure buttons have discernible text",
+            "help": "Buttons must have discernible text",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI",
+            "tags": [
+              "cat.name-role-value",
+              "wcag2a",
+              "wcag412",
+              "section508",
+              "section508.22.a",
+              "TTv5",
+              "TT6.a",
+              "EN-301-549",
+              "EN-9.4.1.2",
+              "ACT",
+              "RGAAv4",
+              "RGAA-11.9.1"
+            ],
+            "affectedElements": [
+              {
+                "html": "<button class=\"icon-btn\" type=\"button\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\"><path d=\"M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z\" fill=\"currentColor\"></path></svg></button>",
+                "target": [
+                  "button"
+                ],
+                "failureSummary": "Fix any of the following:\n  Element does not have inner text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+              }
+            ],
+            "severity": "Critical"
+          }
+        ],
+        "violationCount": 1,
+        "passedCount": 28,
+        "incompleteCount": 0
+      }
+    },
+    {
+      "id": "missing-lang",
+      "url": "http://localhost:5173/eval/missing-lang.html",
+      "screenshot": "screenshots/missing-lang.png",
+      "dom_context": {
+        "title": "Sample page",
+        "lang": null,
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Hello"
+          },
+          {
+            "tag": "H2",
+            "text": "Our approach"
+          }
+        ],
+        "links": [
+          {
+            "text": "ACME STUDIO",
+            "href": "http://localhost:5173/eval/index.html"
+          },
+          {
+            "text": "Home",
+            "href": "http://localhost:5173/eval/index.html"
+          },
+          {
+            "text": "About",
+            "href": "http://localhost:5173/eval/index.html"
+          }
+        ],
+        "images": [],
+        "formFields": [],
+        "buttons": [],
+        "landmarks": [
+          {
+            "tag": "header",
+            "role": null,
+            "ariaLabel": null
+          },
+          {
+            "tag": "nav",
+            "role": null,
+            "ariaLabel": "Main"
+          },
+          {
+            "tag": "main",
+            "role": null,
+            "ariaLabel": null
+          },
+          {
+            "tag": "footer",
+            "role": null,
+            "ariaLabel": null
+          }
+        ]
+      },
+      "axe": {
+        "violations": [
+          {
+            "id": "html-has-lang",
+            "impact": "serious",
+            "description": "Ensure every HTML document has a lang attribute",
+            "help": "<html> element must have a lang attribute",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/html-has-lang?application=axeAPI",
+            "tags": [
+              "cat.language",
+              "wcag2a",
+              "wcag311",
+              "TTv5",
+              "TT11.a",
+              "EN-301-549",
+              "EN-9.3.1.1",
+              "ACT",
+              "RGAAv4",
+              "RGAA-8.3.1"
+            ],
+            "affectedElements": [
+              {
+                "html": "<html>",
+                "target": [
+                  "html"
+                ],
+                "failureSummary": "Fix any of the following:\n  The <html> element does not have a lang attribute"
+              }
+            ],
+            "severity": "High"
+          }
+        ],
+        "violationCount": 1,
+        "passedCount": 24,
+        "incompleteCount": 0
+      }
+    },
+    {
+      "id": "missing-title",
+      "url": "http://localhost:5173/eval/missing-title.html",
+      "screenshot": "screenshots/missing-title.png",
+      "dom_context": {
+        "title": "",
+        "lang": "en",
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Hello"
+          },
+          {
+            "tag": "H2",
+            "text": "Our approach"
+          }
+        ],
+        "links": [
+          {
+            "text": "ACME STUDIO",
+            "href": "http://localhost:5173/eval/index.html"
+          },
+          {
+            "text": "Home",
+            "href": "http://localhost:5173/eval/index.html"
+          },
+          {
+            "text": "About",
+            "href": "http://localhost:5173/eval/index.html"
+          }
+        ],
+        "images": [],
+        "formFields": [],
+        "buttons": [],
+        "landmarks": [
+          {
+            "tag": "header",
+            "role": null,
+            "ariaLabel": null
+          },
+          {
+            "tag": "nav",
+            "role": null,
+            "ariaLabel": "Main"
+          },
+          {
+            "tag": "main",
+            "role": null,
+            "ariaLabel": null
+          },
+          {
+            "tag": "footer",
+            "role": null,
+            "ariaLabel": null
+          }
+        ]
+      },
+      "axe": {
+        "violations": [
+          {
+            "id": "document-title",
+            "impact": "serious",
+            "description": "Ensure each HTML document contains a non-empty <title> element",
+            "help": "Documents must have <title> element to aid in navigation",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/document-title?application=axeAPI",
+            "tags": [
+              "cat.text-alternatives",
+              "wcag2a",
+              "wcag242",
+              "TTv5",
+              "TT12.a",
+              "EN-301-549",
+              "EN-9.2.4.2",
+              "ACT",
+              "RGAAv4",
+              "RGAA-8.5.1"
+            ],
+            "affectedElements": [
+              {
+                "html": "<html lang=\"en\">",
+                "target": [
+                  "html"
+                ],
+                "failureSummary": "Fix any of the following:\n  Document does not have a non-empty <title> element"
+              }
+            ],
+            "severity": "High"
+          }
+        ],
+        "violationCount": 1,
+        "passedCount": 25,
+        "incompleteCount": 0
+      }
+    },
+    {
+      "id": "heading-skip",
+      "url": "http://localhost:5173/eval/heading-skip.html",
+      "screenshot": "screenshots/heading-skip.png",
+      "dom_context": {
+        "title": "Sample page",
+        "lang": "en",
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Guide"
+          },
+          {
+            "tag": "H4",
+            "text": "Pricing details"
+          },
+          {
+            "tag": "H4",
+            "text": "Support"
+          }
+        ],
+        "links": [
+          {
+            "text": "ACME STUDIO",
+            "href": "http://localhost:5173/eval/index.html"
+          },
+          {
+            "text": "Home",
+            "href": "http://localhost:5173/eval/index.html"
+          },
+          {
+            "text": "About",
+            "href": "http://localhost:5173/eval/index.html"
+          }
+        ],
+        "images": [],
+        "formFields": [],
+        "buttons": [],
+        "landmarks": [
+          {
+            "tag": "header",
+            "role": null,
+            "ariaLabel": null
+          },
+          {
+            "tag": "nav",
+            "role": null,
+            "ariaLabel": "Main"
+          },
+          {
+            "tag": "main",
+            "role": null,
+            "ariaLabel": null
+          },
+          {
+            "tag": "footer",
+            "role": null,
+            "ariaLabel": null
+          }
+        ]
+      },
+      "axe": {
+        "violations": [
+          {
+            "id": "heading-order",
+            "impact": "moderate",
+            "description": "Ensure the order of headings is semantically correct",
+            "help": "Heading levels should only increase by one",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/heading-order?application=axeAPI",
+            "tags": [
+              "cat.semantics",
+              "best-practice"
+            ],
+            "affectedElements": [
+              {
+                "html": "<h4>Pricing details</h4>",
+                "target": [
+                  "h4:nth-child(3)"
+                ],
+                "failureSummary": "Fix any of the following:\n  Heading order invalid"
+              }
+            ],
+            "severity": "Medium"
+          }
+        ],
+        "violationCount": 1,
+        "passedCount": 26,
+        "incompleteCount": 0
+      }
+    },
+    {
+      "id": "no-landmarks",
+      "url": "http://localhost:5173/eval/no-landmarks.html",
+      "screenshot": "screenshots/no-landmarks.png",
+      "dom_context": {
+        "title": "Sample page",
+        "lang": "en",
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Welcome"
+          },
+          {
+            "tag": "H2",
+            "text": "Our approach"
+          }
+        ],
+        "links": [
+          {
+            "text": "ACME STUDIO",
+            "href": "http://localhost:5173/eval/index.html"
+          },
+          {
+            "text": "Home",
+            "href": "http://localhost:5173/eval/index.html"
+          },
+          {
+            "text": "About",
+            "href": "http://localhost:5173/eval/index.html"
+          }
+        ],
+        "images": [],
+        "formFields": [],
+        "buttons": [],
+        "landmarks": []
+      },
+      "axe": {
+        "violations": [
+          {
+            "id": "landmark-one-main",
+            "impact": "moderate",
+            "description": "Ensure the document has a main landmark",
+            "help": "Document should have one main landmark",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=axeAPI",
+            "tags": [
+              "cat.semantics",
+              "best-practice"
+            ],
+            "affectedElements": [
+              {
+                "html": "<html lang=\"en\">",
+                "target": [
+                  "html"
+                ],
+                "failureSummary": "Fix all of the following:\n  Document does not have a main landmark"
+              }
+            ],
+            "severity": "Medium"
+          },
+          {
+            "id": "region",
+            "impact": "moderate",
+            "description": "Ensure all page content is contained by landmarks",
+            "help": "All page content should be contained by landmarks",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI",
+            "tags": [
+              "cat.keyboard",
+              "best-practice",
+              "RGAAv4",
+              "RGAA-9.2.1"
+            ],
+            "affectedElements": [
+              {
+                "html": "<div class=\"site-header\"><div><a class=\"brand\" href=\"/eval/index.html\">ACME STUDIO</a><a href=\"/eval/index.html\">Home</a><a href=\"/eval/index.html\">About</a></div></div>",
+                "target": [
+                  ".site-header"
+                ],
+                "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+              },
+              {
+                "html": "<div class=\"page\"><h1>Welcome</h1><p>Welcome to our studio. We make simple, useful things and write about how we make them.</p><div class=\"card\"><h2>Our approach</h2><p>We design simple, readable pages. Each section explains one idea in plain language.</p></div></div>",
+                "target": [
+                  ".page"
+                ],
+                "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+              },
+              {
+                "html": "<div class=\"site-footer\">\u00a9 2026 Acme Studio. All rights reserved.</div>",
+                "target": [
+                  ".site-footer"
+                ],
+                "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+              }
+            ],
+            "severity": "Medium"
+          }
+        ],
+        "violationCount": 2,
+        "passedCount": 13,
+        "incompleteCount": 0
+      }
+    },
+    {
+      "id": "small-text",
+      "url": "http://localhost:5173/eval/small-text.html",
+      "screenshot": "screenshots/small-text.png",
+      "dom_context": {
+        "title": "Sample page",
+        "lang": "en",
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Terms"
+          }
+        ],
+        "links": [
+          {
+            "text": "ACME STUDIO",
+            "href": "http://localhost:5173/eval/index.html"
+          },
+          {
+            "text": "Home",
+            "href": "http://localhost:5173/eval/index.html"
+          },
+          {
+            "text": "About",
+            "href": "http://localhost:5173/eval/index.html"
+          }
+        ],
+        "images": [],
+        "formFields": [],
+        "buttons": [],
+        "landmarks": [
+          {
+            "tag": "header",
+            "role": null,
+            "ariaLabel": null
+          },
+          {
+            "tag": "nav",
+            "role": null,
+            "ariaLabel": "Main"
+          },
+          {
+            "tag": "main",
+            "role": null,
+            "ariaLabel": null
+          },
+          {
+            "tag": "footer",
+            "role": null,
+            "ariaLabel": null
+          }
+        ]
+      },
+      "axe": {
+        "violations": [],
+        "violationCount": 0,
+        "passedCount": 27,
+        "incompleteCount": 0
+      }
+    },
+    {
+      "id": "color-only",
+      "url": "http://localhost:5173/eval/color-only.html",
+      "screenshot": "screenshots/color-only.png",
+      "dom_context": {
+        "title": "Sample page",
+        "lang": "en",
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Sign up"
+          }
+        ],
+        "links": [
+          {
+            "text": "ACME STUDIO",
+            "href": "http://localhost:5173/eval/index.html"
+          },
+          {
+            "text": "Home",
+            "href": "http://localhost:5173/eval/index.html"
+          },
+          {
+            "text": "About",
+            "href": "http://localhost:5173/eval/index.html"
+          }
+        ],
+        "images": [],
+        "formFields": [
+          {
+            "tag": "INPUT",
+            "type": "text",
+            "placeholder": null,
+            "id": "a",
+            "ariaLabel": null,
+            "labels": [
+              "First name"
+            ]
+          },
+          {
+            "tag": "INPUT",
+            "type": "text",
+            "placeholder": null,
+            "id": "b",
+            "ariaLabel": null,
+            "labels": [
+              "Nickname"
+            ]
+          },
+          {
+            "tag": "INPUT",
+            "type": "email",
+            "placeholder": null,
+            "id": "c",
+            "ariaLabel": null,
+            "labels": [
+              "Email address"
+            ]
+          }
+        ],
+        "buttons": [
+          {
+            "tag": "BUTTON",
+            "text": "Create account",
+            "ariaLabel": null,
+            "title": null
+          }
+        ],
+        "landmarks": [
+          {
+            "tag": "header",
+            "role": null,
+            "ariaLabel": null
+          },
+          {
+            "tag": "nav",
+            "role": null,
+            "ariaLabel": "Main"
+          },
+          {
+            "tag": "main",
+            "role": null,
+            "ariaLabel": null
+          },
+          {
+            "tag": "footer",
+            "role": null,
+            "ariaLabel": null
+          }
+        ]
+      },
+      "axe": {
+        "violations": [],
+        "violationCount": 0,
+        "passedCount": 32,
+        "incompleteCount": 0
+      }
+    },
+    {
+      "id": "no-focus",
+      "url": "http://localhost:5173/eval/no-focus.html",
+      "screenshot": "screenshots/no-focus.png",
+      "dom_context": {
+        "title": "Sample page",
+        "lang": "en",
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Links"
+          }
+        ],
+        "links": [
+          {
+            "text": "ACME STUDIO",
+            "href": "http://localhost:5173/eval/index.html"
+          },
+          {
+            "text": "Home",
+            "href": "http://localhost:5173/eval/index.html"
+          },
+          {
+            "text": "About",
+            "href": "http://localhost:5173/eval/index.html"
+          },
+          {
+            "text": "First link",
+            "href": "http://localhost:5173/eval/index.html"
+          },
+          {
+            "text": "Second link",
+            "href": "http://localhost:5173/eval/index.html"
+          }
+        ],
+        "images": [],
+        "formFields": [
+          {
+            "tag": "INPUT",
+            "type": "text",
+            "placeholder": null,
+            "id": "n",
+            "ariaLabel": null,
+            "labels": [
+              "Full name"
+            ]
+          },
+          {
+            "tag": "INPUT",
+            "type": "email",
+            "placeholder": null,
+            "id": "e",
+            "ariaLabel": null,
+            "labels": [
+              "Email address"
+            ]
+          }
+        ],
+        "buttons": [
+          {
+            "tag": "BUTTON",
+            "text": "Send message",
+            "ariaLabel": null,
+            "title": null
+          }
+        ],
+        "landmarks": [
+          {
+            "tag": "header",
+            "role": null,
+            "ariaLabel": null
+          },
+          {
+            "tag": "nav",
+            "role": null,
+            "ariaLabel": "Main"
+          },
+          {
+            "tag": "main",
+            "role": null,
+            "ariaLabel": null
+          },
+          {
+            "tag": "footer",
+            "role": null,
+            "ariaLabel": null
+          }
+        ]
+      },
+      "axe": {
+        "violations": [],
+        "violationCount": 0,
+        "passedCount": 33,
+        "incompleteCount": 0
+      }
+    },
+    {
+      "id": "tiny-targets",
+      "url": "http://localhost:5173/eval/tiny-targets.html",
+      "screenshot": "screenshots/tiny-targets.png",
+      "dom_context": {
+        "title": "Sample page",
+        "lang": "en",
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Toolbar"
+          },
+          {
+            "tag": "H2",
+            "text": "Our approach"
+          }
+        ],
+        "links": [
+          {
+            "text": "ACME STUDIO",
+            "href": "http://localhost:5173/eval/index.html"
+          },
+          {
+            "text": "Home",
+            "href": "http://localhost:5173/eval/index.html"
+          },
+          {
+            "text": "About",
+            "href": "http://localhost:5173/eval/index.html"
+          }
+        ],
+        "images": [],
+        "formFields": [],
+        "buttons": [
+          {
+            "tag": "BUTTON",
+            "text": "",
+            "ariaLabel": "Action 1",
+            "title": null
+          },
+          {
+            "tag": "BUTTON",
+            "text": "",
+            "ariaLabel": "Action 2",
+            "title": null
+          },
+          {
+            "tag": "BUTTON",
+            "text": "",
+            "ariaLabel": "Action 3",
+            "title": null
+          },
+          {
+            "tag": "BUTTON",
+            "text": "",
+            "ariaLabel": "Action 4",
+            "title": null
+          },
+          {
+            "tag": "BUTTON",
+            "text": "",
+            "ariaLabel": "Action 5",
+            "title": null
+          },
+          {
+            "tag": "BUTTON",
+            "text": "",
+            "ariaLabel": "Action 6",
+            "title": null
+          },
+          {
+            "tag": "BUTTON",
+            "text": "",
+            "ariaLabel": "Action 7",
+            "title": null
+          },
+          {
+            "tag": "BUTTON",
+            "text": "",
+            "ariaLabel": "Action 8",
+            "title": null
+          }
+        ],
+        "landmarks": [
+          {
+            "tag": "header",
+            "role": null,
+            "ariaLabel": null
+          },
+          {
+            "tag": "nav",
+            "role": null,
+            "ariaLabel": "Main"
+          },
+          {
+            "tag": "main",
+            "role": null,
+            "ariaLabel": null
+          },
+          {
+            "tag": "footer",
+            "role": null,
+            "ariaLabel": null
+          }
+        ]
+      },
+      "axe": {
+        "violations": [],
+        "violationCount": 0,
+        "passedCount": 28,
+        "incompleteCount": 0
+      }
+    },
+    {
+      "id": "clean-article",
+      "url": "http://localhost:5173/eval/clean-article.html",
+      "screenshot": "screenshots/clean-article.png",
+      "dom_context": {
+        "title": "Sample page",
+        "lang": "en",
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "A good article"
+          },
+          {
+            "tag": "H2",
+            "text": "First section"
+          },
+          {
+            "tag": "H2",
+            "text": "Second section"
+          }
+        ],
+        "links": [
+          {
+            "text": "ACME STUDIO",
+            "href": "http://localhost:5173/eval/index.html"
+          },
+          {
+            "text": "Home",
+            "href": "http://localhost:5173/eval/index.html"
+          },
+          {
+            "text": "About",
+            "href": "http://localhost:5173/eval/index.html"
+          },
+          {
+            "text": "Read the full guide",
+            "href": "http://localhost:5173/eval/index.html"
+          }
+        ],
+        "images": [
+          {
+            "src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27640%27%20height%3D%27200%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%232b5545%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23c99b6b%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%27640%27%20height%3D%27200%27%20fill%3D%27url%28%23g%29%27/%3E%3Ccircle%20cx%3D%27448.0%27%20cy%3D%2780.0%27%20r%3D%2744.0%27%20fill%3D%27white%27%20fill-opacity%3D%270.55%27/%3E%3C/svg%3E",
+            "alt": "Abstract green and tan gradient used as a decorative banner"
+          }
+        ],
+        "formFields": [],
+        "buttons": [],
+        "landmarks": [
+          {
+            "tag": "header",
+            "role": null,
+            "ariaLabel": null
+          },
+          {
+            "tag": "nav",
+            "role": null,
+            "ariaLabel": "Main"
+          },
+          {
+            "tag": "main",
+            "role": null,
+            "ariaLabel": null
+          },
+          {
+            "tag": "footer",
+            "role": null,
+            "ariaLabel": null
+          }
+        ]
+      },
+      "axe": {
+        "violations": [],
+        "violationCount": 0,
+        "passedCount": 30,
+        "incompleteCount": 0
+      }
+    },
+    {
+      "id": "clean-form",
+      "url": "http://localhost:5173/eval/clean-form.html",
+      "screenshot": "screenshots/clean-form.png",
+      "dom_context": {
+        "title": "Sample page",
+        "lang": "en",
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Get in touch"
+          },
+          {
+            "tag": "H2",
+            "text": "Our approach"
+          }
+        ],
+        "links": [
+          {
+            "text": "ACME STUDIO",
+            "href": "http://localhost:5173/eval/index.html"
+          },
+          {
+            "text": "Home",
+            "href": "http://localhost:5173/eval/index.html"
+          },
+          {
+            "text": "About",
+            "href": "http://localhost:5173/eval/index.html"
+          }
+        ],
+        "images": [],
+        "formFields": [
+          {
+            "tag": "INPUT",
+            "type": "text",
+            "placeholder": null,
+            "id": "n",
+            "ariaLabel": null,
+            "labels": [
+              "Full name (required)"
+            ]
+          },
+          {
+            "tag": "INPUT",
+            "type": "email",
+            "placeholder": null,
+            "id": "e",
+            "ariaLabel": null,
+            "labels": [
+              "Email address (required)"
+            ]
+          }
+        ],
+        "buttons": [
+          {
+            "tag": "BUTTON",
+            "text": "Send message",
+            "ariaLabel": null,
+            "title": null
+          }
+        ],
+        "landmarks": [
+          {
+            "tag": "header",
+            "role": null,
+            "ariaLabel": null
+          },
+          {
+            "tag": "nav",
+            "role": null,
+            "ariaLabel": "Main"
+          },
+          {
+            "tag": "main",
+            "role": null,
+            "ariaLabel": null
+          },
+          {
+            "tag": "footer",
+            "role": null,
+            "ariaLabel": null
+          }
+        ]
+      },
+      "axe": {
+        "violations": [],
+        "violationCount": 0,
+        "passedCount": 33,
+        "incompleteCount": 0
+      }
+    }
+  ]
+}

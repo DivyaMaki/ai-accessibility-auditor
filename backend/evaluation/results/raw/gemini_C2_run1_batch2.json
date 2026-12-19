@@ -1,0 +1,53 @@
+{
+  "condition": "C2",
+  "run": 1,
+  "batch": 2,
+  "page_order": [
+    "missing-lang",
+    "empty-button",
+    "no-label",
+    "heading-skip"
+  ],
+  "models_configured": [
+    "gemini-3.5-flash",
+    "gemini-3.6-flash"
+  ],
+  "model_used": "gemini-3.5-flash",
+  "created": "2026-12-17T14:34:28.632154+00:00",
+  "raw_text": "{\"pages\": [{\"page_index\": 1, \"findings\": [{\"category\": \"missing-lang\", \"title\": \"Missing language attribute\", \"evidence\": \"The <html> element does not specify a lang attribute.\", \"confidence\": \"High\"}]}, {\"page_index\": 2, \"findings\": [{\"category\": \"empty-button\", \"title\": \"Button lacks accessible name\", \"evidence\": \"The button element has no inner text content, aria-label, or title attribute.\", \"confidence\": \"High\"}]}, {\"page_index\": 3, \"findings\": [{\"category\": \"unlabeled-form-field\", \"title\": \"Form input lacks a label\", \"evidence\": \"The email input field has no associated <label> element or aria-label attribute.\", \"confidence\": \"High\"}]}, {\"page_index\": 4, \"findings\": [{\"category\": \"heading-structure\", \"title\": \"Skipped heading levels\", \"evidence\": \"The heading hierarchy jumps directly from H1 ('Guide') to H4 ('Pricing details').\", \"confidence\": \"High\"}]}]}",
+  "parsed": {
+    "missing-lang": [
+      {
+        "category": "missing-lang",
+        "title": "Missing language attribute",
+        "evidence": "The <html> element does not specify a lang attribute.",
+        "confidence": "High"
+      }
+    ],
+    "empty-button": [
+      {
+        "category": "empty-button",
+        "title": "Button lacks accessible name",
+        "evidence": "The button element has no inner text content, aria-label, or title attribute.",
+        "confidence": "High"
+      }
+    ],
+    "no-label": [
+      {
+        "category": "unlabeled-form-field",
+        "title": "Form input lacks a label",
+        "evidence": "The email input field has no associated <label> element or aria-label attribute.",
+        "confidence": "High"
+      }
+    ],
+    "heading-skip": [
+      {
+        "category": "heading-structure",
+        "title": "Skipped heading levels",
+        "evidence": "The heading hierarchy jumps directly from H1 ('Guide') to H4 ('Pricing details').",
+        "confidence": "High"
+      }
+    ]
+  },
+  "missing": []
+}

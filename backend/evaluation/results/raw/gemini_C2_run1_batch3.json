@@ -1,0 +1,46 @@
+{
+  "condition": "C2",
+  "run": 1,
+  "batch": 3,
+  "page_order": [
+    "missing-title",
+    "color-only",
+    "clean-form",
+    "low-contrast"
+  ],
+  "models_configured": [
+    "gemini-3.5-flash",
+    "gemini-3.6-flash"
+  ],
+  "model_used": "gemini-3.5-flash",
+  "created": "2026-12-17T14:35:48.220697+00:00",
+  "raw_text": "{\"pages\": [{\"page_index\": 1, \"findings\": [{\"category\": \"missing-title\", \"title\": \"Missing document title\", \"evidence\": \" The DOM context shows an empty title ('') and axe automated findings flag a missing <title> element.\", \"confidence\": \"High\"}]}, {\"page_index\": 2, \"findings\": [{\"category\": \"color-only\", \"title\": \"Required fields indicated by color alone\", \"evidence\": \"The page states 'Fields shown with a red border are required', using border color as the only indicator of required form fields.\", \"confidence\": \"High\"}]}, {\"page_index\": 3, \"findings\": []}, {\"page_index\": 4, \"findings\": [{\"category\": \"low-contrast\", \"title\": \"Text has low color contrast\", \"evidence\": \"Paragraph text under 'Our story' appears light gray on a white background and is flagged by axe automated findings for insufficient color contrast.\", \"confidence\": \"High\"}]}]}",
+  "parsed": {
+    "missing-title": [
+      {
+        "category": "missing-title",
+        "title": "Missing document title",
+        "evidence": " The DOM context shows an empty title ('') and axe automated findings flag a missing <title> element.",
+        "confidence": "High"
+      }
+    ],
+    "color-only": [
+      {
+        "category": "color-only",
+        "title": "Required fields indicated by color alone",
+        "evidence": "The page states 'Fields shown with a red border are required', using border color as the only indicator of required form fields.",
+        "confidence": "High"
+      }
+    ],
+    "clean-form": [],
+    "low-contrast": [
+      {
+        "category": "low-contrast",
+        "title": "Text has low color contrast",
+        "evidence": "Paragraph text under 'Our story' appears light gray on a white background and is flagged by axe automated findings for insufficient color contrast.",
+        "confidence": "High"
+      }
+    ]
+  },
+  "missing": []
+}

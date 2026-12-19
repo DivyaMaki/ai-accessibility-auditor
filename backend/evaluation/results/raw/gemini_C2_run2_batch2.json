@@ -1,0 +1,53 @@
+{
+  "condition": "C2",
+  "run": 2,
+  "batch": 2,
+  "page_order": [
+    "missing-lang",
+    "missing-alt",
+    "heading-skip",
+    "no-label"
+  ],
+  "models_configured": [
+    "gemini-3.5-flash",
+    "gemini-3.6-flash"
+  ],
+  "model_used": "gemini-3.5-flash",
+  "created": "2026-12-17T14:41:06.785067+00:00",
+  "raw_text": "{\"pages\": [{\"page_index\": 1, \"findings\": [{\"category\": \"missing-lang\", \"title\": \"Missing language attribute on html element\", \"evidence\": \"The <html> element does not specify a lang attribute (lang is null in DOM context and flagged by automated analysis).\", \"confidence\": \"High\"}]}, {\"page_index\": 2, \"findings\": [{\"category\": \"missing-alt\", \"title\": \"Image missing text alternative\", \"evidence\": \"An image displayed in the main content area has alt set to null.\", \"confidence\": \"High\"}]}, {\"page_index\": 3, \"findings\": [{\"category\": \"heading-structure\", \"title\": \"Skipped heading levels\", \"evidence\": \"The heading structure skips from <h1> ('Guide') directly to <h4> ('Pricing details').\", \"confidence\": \"High\"}]}, {\"page_index\": 4, \"findings\": [{\"category\": \"unlabeled-form-field\", \"title\": \"Email input field lacks an accessible label\", \"evidence\": \"The email input form field has no associated <label> tag, aria-label, or placeholder.\", \"confidence\": \"High\"}]}]}",
+  "parsed": {
+    "missing-lang": [
+      {
+        "category": "missing-lang",
+        "title": "Missing language attribute on html element",
+        "evidence": "The <html> element does not specify a lang attribute (lang is null in DOM context and flagged by automated analysis).",
+        "confidence": "High"
+      }
+    ],
+    "missing-alt": [
+      {
+        "category": "missing-alt",
+        "title": "Image missing text alternative",
+        "evidence": "An image displayed in the main content area has alt set to null.",
+        "confidence": "High"
+      }
+    ],
+    "heading-skip": [
+      {
+        "category": "heading-structure",
+        "title": "Skipped heading levels",
+        "evidence": "The heading structure skips from <h1> ('Guide') directly to <h4> ('Pricing details').",
+        "confidence": "High"
+      }
+    ],
+    "no-label": [
+      {
+        "category": "unlabeled-form-field",
+        "title": "Email input field lacks an accessible label",
+        "evidence": "The email input form field has no associated <label> tag, aria-label, or placeholder.",
+        "confidence": "High"
+      }
+    ]
+  },
+  "missing": []
+}

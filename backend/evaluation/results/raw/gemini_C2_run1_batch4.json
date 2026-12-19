@@ -1,0 +1,46 @@
+{
+  "condition": "C2",
+  "run": 1,
+  "batch": 4,
+  "page_order": [
+    "no-focus",
+    "tiny-targets",
+    "no-landmarks",
+    "empty-link"
+  ],
+  "models_configured": [
+    "gemini-3.5-flash",
+    "gemini-3.6-flash"
+  ],
+  "model_used": "gemini-3.5-flash",
+  "created": "2026-12-17T14:37:36.675216+00:00",
+  "raw_text": "{\"pages\": [{\"page_index\": 1, \"findings\": []}, {\"page_index\": 2, \"findings\": [{\"category\": \"small-target\", \"title\": \"Toolbar buttons are too small\", \"evidence\": \"The 8 quick action buttons below 'Quick actions:' are visually very small square targets positioned right next to each other, making them difficult to activate reliably.\", \"confidence\": \"High\"}]}, {\"page_index\": 3, \"findings\": [{\"category\": \"missing-landmarks\", \"title\": \"Page lacks landmark regions\", \"evidence\": \"The page contains no landmark elements (header, nav, main, footer) in the DOM context, and automated axe tests report missing main landmark and uncontained regions.\", \"confidence\": \"High\"}]}, {\"page_index\": 4, \"findings\": [{\"category\": \"empty-link\", \"title\": \"Icon link lacks text alternative\", \"evidence\": \"The link with the star icon has empty text content and no accessible name provided, supported by axe finding 'link-name'.\", \"confidence\": \"High\"}]}]}",
+  "parsed": {
+    "no-focus": [],
+    "tiny-targets": [
+      {
+        "category": "small-target",
+        "title": "Toolbar buttons are too small",
+        "evidence": "The 8 quick action buttons below 'Quick actions:' are visually very small square targets positioned right next to each other, making them difficult to activate reliably.",
+        "confidence": "High"
+      }
+    ],
+    "no-landmarks": [
+      {
+        "category": "missing-landmarks",
+        "title": "Page lacks landmark regions",
+        "evidence": "The page contains no landmark elements (header, nav, main, footer) in the DOM context, and automated axe tests report missing main landmark and uncontained regions.",
+        "confidence": "High"
+      }
+    ],
+    "empty-link": [
+      {
+        "category": "empty-link",
+        "title": "Icon link lacks text alternative",
+        "evidence": "The link with the star icon has empty text content and no accessible name provided, supported by axe finding 'link-name'.",
+        "confidence": "High"
+      }
+    ]
+  },
+  "missing": []
+}

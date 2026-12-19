@@ -1,0 +1,39 @@
+{
+  "condition": "C2",
+  "run": 1,
+  "batch": 1,
+  "page_order": [
+    "placeholder-only",
+    "small-text",
+    "missing-alt",
+    "clean-article"
+  ],
+  "models_configured": [
+    "gemini-3.5-flash",
+    "gemini-3.6-flash"
+  ],
+  "model_used": "gemini-3.5-flash",
+  "created": "2026-12-17T14:33:04.308846+00:00",
+  "raw_text": "{\"pages\": [{\"page_index\": 1, \"findings\": [{\"category\": \"unlabeled-form-field\", \"title\": \"Form fields missing accessible labels\", \"evidence\": \"Input fields for 'Your name' and 'Email address' rely on placeholder text and lack associated label elements or aria-label attributes.\", \"confidence\": \"High\"}]}, {\"page_index\": 2, \"findings\": []}, {\"page_index\": 3, \"findings\": [{\"category\": \"missing-alt\", \"title\": \"Image missing text alternative\", \"evidence\": \"The page contains an img element with no alt attribute (alt is null).\", \"confidence\": \"High\"}]}, {\"page_index\": 4, \"findings\": []}]}",
+  "parsed": {
+    "placeholder-only": [
+      {
+        "category": "unlabeled-form-field",
+        "title": "Form fields missing accessible labels",
+        "evidence": "Input fields for 'Your name' and 'Email address' rely on placeholder text and lack associated label elements or aria-label attributes.",
+        "confidence": "High"
+      }
+    ],
+    "small-text": [],
+    "missing-alt": [
+      {
+        "category": "missing-alt",
+        "title": "Image missing text alternative",
+        "evidence": "The page contains an img element with no alt attribute (alt is null).",
+        "confidence": "High"
+      }
+    ],
+    "clean-article": []
+  },
+  "missing": []
+}

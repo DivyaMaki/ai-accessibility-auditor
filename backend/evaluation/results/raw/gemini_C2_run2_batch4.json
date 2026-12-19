@@ -1,0 +1,39 @@
+{
+  "condition": "C2",
+  "run": 2,
+  "batch": 4,
+  "page_order": [
+    "empty-button",
+    "clean-article",
+    "clean-form",
+    "low-contrast"
+  ],
+  "models_configured": [
+    "gemini-3.5-flash",
+    "gemini-3.6-flash"
+  ],
+  "model_used": "gemini-3.5-flash",
+  "created": "2026-12-17T14:42:31.980438+00:00",
+  "raw_text": "{\"pages\": [{\"page_index\": 1, \"findings\": [{\"category\": \"empty-button\", \"title\": \"Button lacks accessible text\", \"evidence\": \"The icon button containing the star symbol has no text, aria-label, or title attribute.\", \"confidence\": \"High\"}]}, {\"page_index\": 2, \"findings\": []}, {\"page_index\": 3, \"findings\": []}, {\"page_index\": 4, \"findings\": [{\"category\": \"low-contrast\", \"title\": \"Paragraph text has insufficient color contrast\", \"evidence\": \"The two introductory body paragraphs under 'Our story' use very light gray text on a white background.\", \"confidence\": \"High\"}]}]}",
+  "parsed": {
+    "empty-button": [
+      {
+        "category": "empty-button",
+        "title": "Button lacks accessible text",
+        "evidence": "The icon button containing the star symbol has no text, aria-label, or title attribute.",
+        "confidence": "High"
+      }
+    ],
+    "clean-article": [],
+    "clean-form": [],
+    "low-contrast": [
+      {
+        "category": "low-contrast",
+        "title": "Paragraph text has insufficient color contrast",
+        "evidence": "The two introductory body paragraphs under 'Our story' use very light gray text on a white background.",
+        "confidence": "High"
+      }
+    ]
+  },
+  "missing": []
+}
