@@ -1,6 +1,6 @@
 # AI Website Accessibility Auditor
 
-[![CI](https://github.com/YOUR_USER/YOUR_REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR_USER/YOUR_REPO/actions/workflows/ci.yml)
+[![CI](https://github.com/DivyaMaki/ai-accessibility-auditor/actions/workflows/ci.yml/badge.svg)](https://github.com/DivyaMaki/ai-accessibility-auditor/actions/workflows/ci.yml)
 
 Scan a website, find accessibility problems, and get plain-language fixes. It combines a rule engine
 ([axe-core](https://github.com/dequelabs/axe-core)) with a vision model (Google Gemini), and **measures
