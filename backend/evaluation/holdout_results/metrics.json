@@ -1,0 +1,287 @@
+{
+  "A": {
+    "runs": 1,
+    "precision": 1.0,
+    "precision_min": 1.0,
+    "precision_max": 1.0,
+    "recall": 0.7142857142857143,
+    "recall_min": 0.7142857142857143,
+    "recall_max": 0.7142857142857143,
+    "f1": 0.8333333333333333,
+    "f1_min": 0.8333333333333333,
+    "f1_max": 0.8333333333333333,
+    "recall_visual": 0.25,
+    "recall_visual_min": 0.25,
+    "recall_visual_max": 0.25,
+    "recall_inferable": 1.0,
+    "recall_inferable_min": 1.0,
+    "recall_inferable_max": 1.0,
+    "recall_code": 0.875,
+    "recall_code_min": 0.875,
+    "recall_code_max": 0.875,
+    "tp": 30.0,
+    "fn": 12.0,
+    "fp": 0.0,
+    "clean_findings": 0.0,
+    "clean_pages_flagged": 0.0,
+    "clean_pages": 6,
+    "recall_ci": [
+      0.5643250392275445,
+      0.8283314125542434
+    ],
+    "stability": {
+      "page-01-missing-alt": {
+        "page": "page-01",
+        "category": "missing-alt",
+        "evidence": "code",
+        "found_in": 1
+      },
+      "page-02-low-contrast": {
+        "page": "page-02",
+        "category": "low-contrast",
+        "evidence": "visual",
+        "found_in": 1
+      },
+      "page-03-unlabeled-form-field": {
+        "page": "page-03",
+        "category": "unlabeled-form-field",
+        "evidence": "inferable",
+        "found_in": 1
+      },
+      "page-04-empty-link": {
+        "page": "page-04",
+        "category": "empty-link",
+        "evidence": "code",
+        "found_in": 1
+      },
+      "page-05-empty-button": {
+        "page": "page-05",
+        "category": "empty-button",
+        "evidence": "inferable",
+        "found_in": 1
+      },
+      "page-06-missing-lang": {
+        "page": "page-06",
+        "category": "missing-lang",
+        "evidence": "code",
+        "found_in": 1
+      },
+      "page-07-missing-title": {
+        "page": "page-07",
+        "category": "missing-title",
+        "evidence": "code",
+        "found_in": 1
+      },
+      "page-08-heading-structure": {
+        "page": "page-08",
+        "category": "heading-structure",
+        "evidence": "code",
+        "found_in": 1
+      },
+      "page-09-missing-landmarks": {
+        "page": "page-09",
+        "category": "missing-landmarks",
+        "evidence": "code",
+        "found_in": 1
+      },
+      "page-10-small-text": {
+        "page": "page-10",
+        "category": "small-text",
+        "evidence": "visual",
+        "found_in": 0
+      },
+      "page-11-color-only": {
+        "page": "page-11",
+        "category": "color-only",
+        "evidence": "visual",
+        "found_in": 0
+      },
+      "page-12-focus-indicator": {
+        "page": "page-12",
+        "category": "focus-indicator",
+        "evidence": "code",
+        "found_in": 0
+      },
+      "page-13-small-target": {
+        "page": "page-13",
+        "category": "small-target",
+        "evidence": "visual",
+        "found_in": 0
+      },
+      "page-14-missing-alt": {
+        "page": "page-14",
+        "category": "missing-alt",
+        "evidence": "code",
+        "found_in": 1
+      },
+      "page-15-low-contrast": {
+        "page": "page-15",
+        "category": "low-contrast",
+        "evidence": "visual",
+        "found_in": 1
+      },
+      "page-16-unlabeled-form-field": {
+        "page": "page-16",
+        "category": "unlabeled-form-field",
+        "evidence": "inferable",
+        "found_in": 1
+      },
+      "page-17-empty-link": {
+        "page": "page-17",
+        "category": "empty-link",
+        "evidence": "code",
+        "found_in": 1
+      },
+      "page-18-empty-button": {
+        "page": "page-18",
+        "category": "empty-button",
+        "evidence": "inferable",
+        "found_in": 1
+      },
+      "page-19-missing-lang": {
+        "page": "page-19",
+        "category": "missing-lang",
+        "evidence": "code",
+        "found_in": 1
+      },
+      "page-20-missing-title": {
+        "page": "page-20",
+        "category": "missing-title",
+        "evidence": "code",
+        "found_in": 1
+      },
+      "page-21-heading-structure": {
+        "page": "page-21",
+        "category": "heading-structure",
+        "evidence": "code",
+        "found_in": 1
+      },
+      "page-22-missing-landmarks": {
+        "page": "page-22",
+        "category": "missing-landmarks",
+        "evidence": "code",
+        "found_in": 1
+      },
+      "page-23-small-text": {
+        "page": "page-23",
+        "category": "small-text",
+        "evidence": "visual",
+        "found_in": 0
+      },
+      "page-24-color-only": {
+        "page": "page-24",
+        "category": "color-only",
+        "evidence": "visual",
+        "found_in": 0
+      },
+      "page-25-focus-indicator": {
+        "page": "page-25",
+        "category": "focus-indicator",
+        "evidence": "code",
+        "found_in": 0
+      },
+      "page-26-small-target": {
+        "page": "page-26",
+        "category": "small-target",
+        "evidence": "visual",
+        "found_in": 0
+      },
+      "page-27-missing-alt": {
+        "page": "page-27",
+        "category": "missing-alt",
+        "evidence": "code",
+        "found_in": 1
+      },
+      "page-27-missing-lang": {
+        "page": "page-27",
+        "category": "missing-lang",
+        "evidence": "code",
+        "found_in": 1
+      },
+      "page-28-low-contrast": {
+        "page": "page-28",
+        "category": "low-contrast",
+        "evidence": "visual",
+        "found_in": 1
+      },
+      "page-28-missing-title": {
+        "page": "page-28",
+        "category": "missing-title",
+        "evidence": "code",
+        "found_in": 1
+      },
+      "page-29-unlabeled-form-field": {
+        "page": "page-29",
+        "category": "unlabeled-form-field",
+        "evidence": "inferable",
+        "found_in": 1
+      },
+      "page-29-heading-structure": {
+        "page": "page-29",
+        "category": "heading-structure",
+        "evidence": "code",
+        "found_in": 1
+      },
+      "page-30-empty-link": {
+        "page": "page-30",
+        "category": "empty-link",
+        "evidence": "code",
+        "found_in": 1
+      },
+      "page-30-missing-landmarks": {
+        "page": "page-30",
+        "category": "missing-landmarks",
+        "evidence": "code",
+        "found_in": 1
+      },
+      "page-31-empty-button": {
+        "page": "page-31",
+        "category": "empty-button",
+        "evidence": "inferable",
+        "found_in": 1
+      },
+      "page-31-small-text": {
+        "page": "page-31",
+        "category": "small-text",
+        "evidence": "visual",
+        "found_in": 0
+      },
+      "page-32-missing-lang": {
+        "page": "page-32",
+        "category": "missing-lang",
+        "evidence": "code",
+        "found_in": 1
+      },
+      "page-32-color-only": {
+        "page": "page-32",
+        "category": "color-only",
+        "evidence": "visual",
+        "found_in": 0
+      },
+      "page-33-missing-title": {
+        "page": "page-33",
+        "category": "missing-title",
+        "evidence": "code",
+        "found_in": 1
+      },
+      "page-33-focus-indicator": {
+        "page": "page-33",
+        "category": "focus-indicator",
+        "evidence": "code",
+        "found_in": 0
+      },
+      "page-34-heading-structure": {
+        "page": "page-34",
+        "category": "heading-structure",
+        "evidence": "code",
+        "found_in": 1
+      },
+      "page-34-small-target": {
+        "page": "page-34",
+        "category": "small-target",
+        "evidence": "visual",
+        "found_in": 0
+      }
+    }
+  }
+}

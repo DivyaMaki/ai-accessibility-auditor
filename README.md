@@ -6,17 +6,16 @@ Scan a website, find accessibility problems, and get plain-language fixes. It co
 ([axe-core](https://github.com/dequelabs/axe-core)) with a vision model (Google Gemini), and **measures
 how much each one actually contributes** on a benchmark of planted defects.
 
-<!--
-Add 2-3 screenshots here before publishing (save them in docs/screenshots/):
-![Dashboard](docs/screenshots/dashboard.png)
-![Scan report](docs/screenshots/report.png)
--->
+![Accessibility report for the W3C before demo](docs/screenshots/w3c-report.png)
 
 ## What it does
 
 - Crawls up to 10 pages of a site with **Playwright**, takes screenshots, runs **axe-core**.
 - Sends the screenshots (plus page context) to **Gemini** for visual problems axe cannot see.
 - Turns findings into structured recommendations with WCAG references and affected selectors.
+- Highlights affected elements on screenshots and records up to 30 Tab stops per page.
+- Displays structured AI observations with evidence, suggested fixes, possible axe-core overlap,
+  and limited DOM measurements for contrast and target size.
 - Scores every page and scan (0-100), stores history in **MongoDB**, serves it through a **FastAPI** API.
 - **React** dashboard: start a scan from a URL, watch live progress, review findings next to the screenshot,
   retry the AI step if the model is overloaded, export JSON.
@@ -82,6 +81,19 @@ configuration found the removed keyboard-focus outline. The full report, with a 
 false alarm, is in [`backend/evaluation/results/REPORT.md`](backend/evaluation/results/REPORT.md).
 
 CI re-runs the deterministic part of this benchmark (axe-core against the answer key, no API key needed) on every push.
+
+### Separate holdout and real-page comparison
+
+The [synthetic holdout](backend/evaluation/holdout_results/REPORT.md) contains 40 pages,
+42 planted defects and six clean controls. axe-core found 30 of 42 defects
+(71.4% recall, 100% precision). Gemini has not been measured on this holdout.
+The pages share templates and do not establish real-world accuracy.
+See the [evaluation guide](backend/evaluation/README.md) for commands.
+
+In a manual demo of the W3C Before and After pages, the auditor scored the
+inaccessible homepage 0/100 and the accessible homepage 86/100, with 7 and 2
+flagged rules respectively. These are project-specific scores. The crawler also
+included W3C navigation pages, which affected the overall scan scores.
 
 ## Quick start (local)
 
@@ -170,8 +182,10 @@ frontend/   React + Vite dashboard, the sample site, and the benchmark pages (pu
 
 ## Limitations and next steps
 
-- The benchmark is small and synthetic; scanning real public sites would show how well it generalises.
-- Keyboard focus visibility is not checked (no configuration found it); a Playwright Tab-through test would fix that.
-- The richer-context result needs confirmation on pages that were not used to design it.
+- Both benchmarks are synthetic. Independently labelled real pages are needed to assess generalisation.
+- Tab checks look for outlines and shadows. Other indicators, focus order and keyboard traps need human review.
+- AI measurements cover simple rendered colors and target dimensions. Complex backgrounds, target-size exceptions
+  and readability judgments need review.
+- The richer-context result needs Gemini evaluation on the separate holdout.
 - Screenshots live on the server's disk; a production setup would use object storage.
 - Gemini output is non-deterministic and model-dependent; treat its findings as advice to verify.

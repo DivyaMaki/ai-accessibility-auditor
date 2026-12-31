@@ -1,0 +1,18 @@
+[
+  {"url":"https://example.test/","accessibility":{"violations":[
+    {"id":"image-alt","impact":"critical","affectedElements":[{"target":["img.hero"]}]},
+    {"id":"color-contrast","impact":"serious","affectedElements":[{"target":["p.intro"]}]},
+    {"id":"landmark-one-main","impact":"moderate","affectedElements":[{"target":["body"]}]},
+    {"id":"region","impact":"moderate","affectedElements":[{"target":["footer"]}]}
+  ]}},
+  {"url":"https://example.test/about","accessibility":{"violations":[
+    {"id":"html-has-lang","impact":"serious","affectedElements":[{"target":["html"]}]},
+    {"id":"document-title","impact":"serious","affectedElements":[{"target":["html"]}]},
+    {"id":"heading-order","impact":"moderate","affectedElements":[{"target":["h3"]}]}
+  ]}},
+  {"url":"https://example.test/contact","accessibility":{"violations":[
+    {"id":"label","impact":"serious","affectedElements":[{"target":["input"]}]},
+    {"id":"button-name","impact":"critical","affectedElements":[{"target":["button"]}]},
+    {"id":"custom-rule","impact":"minor","description":"Review custom rule","affectedElements":[{"target":["span"]}]}
+  ]}}
+]

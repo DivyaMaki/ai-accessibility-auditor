@@ -1,0 +1,645 @@
+{
+  "version": 1,
+  "description": "Synthetic holdout; freeze before prompt tuning.",
+  "pages": [
+    {
+      "id": "page-01",
+      "path": "/holdout/page-01.html",
+      "defects": [
+        {
+          "id": "page-01-missing-alt",
+          "category": "missing-alt",
+          "wcag": "review",
+          "axe_rules": [
+            "image-alt"
+          ],
+          "axe_expectation": "detect",
+          "evidence": "code"
+        }
+      ]
+    },
+    {
+      "id": "page-02",
+      "path": "/holdout/page-02.html",
+      "defects": [
+        {
+          "id": "page-02-low-contrast",
+          "category": "low-contrast",
+          "wcag": "review",
+          "axe_rules": [
+            "color-contrast"
+          ],
+          "axe_expectation": "detect",
+          "evidence": "visual"
+        }
+      ]
+    },
+    {
+      "id": "page-03",
+      "path": "/holdout/page-03.html",
+      "defects": [
+        {
+          "id": "page-03-unlabeled-form-field",
+          "category": "unlabeled-form-field",
+          "wcag": "review",
+          "axe_rules": [
+            "label"
+          ],
+          "axe_expectation": "detect",
+          "evidence": "inferable"
+        }
+      ]
+    },
+    {
+      "id": "page-04",
+      "path": "/holdout/page-04.html",
+      "defects": [
+        {
+          "id": "page-04-empty-link",
+          "category": "empty-link",
+          "wcag": "review",
+          "axe_rules": [
+            "link-name"
+          ],
+          "axe_expectation": "detect",
+          "evidence": "code"
+        }
+      ]
+    },
+    {
+      "id": "page-05",
+      "path": "/holdout/page-05.html",
+      "defects": [
+        {
+          "id": "page-05-empty-button",
+          "category": "empty-button",
+          "wcag": "review",
+          "axe_rules": [
+            "button-name"
+          ],
+          "axe_expectation": "detect",
+          "evidence": "inferable"
+        }
+      ]
+    },
+    {
+      "id": "page-06",
+      "path": "/holdout/page-06.html",
+      "defects": [
+        {
+          "id": "page-06-missing-lang",
+          "category": "missing-lang",
+          "wcag": "review",
+          "axe_rules": [
+            "html-has-lang"
+          ],
+          "axe_expectation": "detect",
+          "evidence": "code"
+        }
+      ]
+    },
+    {
+      "id": "page-07",
+      "path": "/holdout/page-07.html",
+      "defects": [
+        {
+          "id": "page-07-missing-title",
+          "category": "missing-title",
+          "wcag": "review",
+          "axe_rules": [
+            "document-title"
+          ],
+          "axe_expectation": "detect",
+          "evidence": "code"
+        }
+      ]
+    },
+    {
+      "id": "page-08",
+      "path": "/holdout/page-08.html",
+      "defects": [
+        {
+          "id": "page-08-heading-structure",
+          "category": "heading-structure",
+          "wcag": "review",
+          "axe_rules": [
+            "heading-order"
+          ],
+          "axe_expectation": "detect",
+          "evidence": "code"
+        }
+      ]
+    },
+    {
+      "id": "page-09",
+      "path": "/holdout/page-09.html",
+      "defects": [
+        {
+          "id": "page-09-missing-landmarks",
+          "category": "missing-landmarks",
+          "wcag": "review",
+          "axe_rules": [
+            "landmark-one-main",
+            "region"
+          ],
+          "axe_expectation": "detect",
+          "evidence": "code"
+        }
+      ]
+    },
+    {
+      "id": "page-10",
+      "path": "/holdout/page-10.html",
+      "defects": [
+        {
+          "id": "page-10-small-text",
+          "category": "small-text",
+          "wcag": "review",
+          "axe_rules": [],
+          "axe_expectation": "none",
+          "evidence": "visual"
+        }
+      ]
+    },
+    {
+      "id": "page-11",
+      "path": "/holdout/page-11.html",
+      "defects": [
+        {
+          "id": "page-11-color-only",
+          "category": "color-only",
+          "wcag": "review",
+          "axe_rules": [],
+          "axe_expectation": "none",
+          "evidence": "visual"
+        }
+      ]
+    },
+    {
+      "id": "page-12",
+      "path": "/holdout/page-12.html",
+      "defects": [
+        {
+          "id": "page-12-focus-indicator",
+          "category": "focus-indicator",
+          "wcag": "review",
+          "axe_rules": [],
+          "axe_expectation": "none",
+          "evidence": "code"
+        }
+      ]
+    },
+    {
+      "id": "page-13",
+      "path": "/holdout/page-13.html",
+      "defects": [
+        {
+          "id": "page-13-small-target",
+          "category": "small-target",
+          "wcag": "review",
+          "axe_rules": [
+            "target-size"
+          ],
+          "axe_expectation": "uncertain",
+          "evidence": "visual"
+        }
+      ]
+    },
+    {
+      "id": "page-14",
+      "path": "/holdout/page-14.html",
+      "defects": [
+        {
+          "id": "page-14-missing-alt",
+          "category": "missing-alt",
+          "wcag": "review",
+          "axe_rules": [
+            "image-alt"
+          ],
+          "axe_expectation": "detect",
+          "evidence": "code"
+        }
+      ]
+    },
+    {
+      "id": "page-15",
+      "path": "/holdout/page-15.html",
+      "defects": [
+        {
+          "id": "page-15-low-contrast",
+          "category": "low-contrast",
+          "wcag": "review",
+          "axe_rules": [
+            "color-contrast"
+          ],
+          "axe_expectation": "detect",
+          "evidence": "visual"
+        }
+      ]
+    },
+    {
+      "id": "page-16",
+      "path": "/holdout/page-16.html",
+      "defects": [
+        {
+          "id": "page-16-unlabeled-form-field",
+          "category": "unlabeled-form-field",
+          "wcag": "review",
+          "axe_rules": [
+            "label"
+          ],
+          "axe_expectation": "detect",
+          "evidence": "inferable"
+        }
+      ]
+    },
+    {
+      "id": "page-17",
+      "path": "/holdout/page-17.html",
+      "defects": [
+        {
+          "id": "page-17-empty-link",
+          "category": "empty-link",
+          "wcag": "review",
+          "axe_rules": [
+            "link-name"
+          ],
+          "axe_expectation": "detect",
+          "evidence": "code"
+        }
+      ]
+    },
+    {
+      "id": "page-18",
+      "path": "/holdout/page-18.html",
+      "defects": [
+        {
+          "id": "page-18-empty-button",
+          "category": "empty-button",
+          "wcag": "review",
+          "axe_rules": [
+            "button-name"
+          ],
+          "axe_expectation": "detect",
+          "evidence": "inferable"
+        }
+      ]
+    },
+    {
+      "id": "page-19",
+      "path": "/holdout/page-19.html",
+      "defects": [
+        {
+          "id": "page-19-missing-lang",
+          "category": "missing-lang",
+          "wcag": "review",
+          "axe_rules": [
+            "html-has-lang"
+          ],
+          "axe_expectation": "detect",
+          "evidence": "code"
+        }
+      ]
+    },
+    {
+      "id": "page-20",
+      "path": "/holdout/page-20.html",
+      "defects": [
+        {
+          "id": "page-20-missing-title",
+          "category": "missing-title",
+          "wcag": "review",
+          "axe_rules": [
+            "document-title"
+          ],
+          "axe_expectation": "detect",
+          "evidence": "code"
+        }
+      ]
+    },
+    {
+      "id": "page-21",
+      "path": "/holdout/page-21.html",
+      "defects": [
+        {
+          "id": "page-21-heading-structure",
+          "category": "heading-structure",
+          "wcag": "review",
+          "axe_rules": [
+            "heading-order"
+          ],
+          "axe_expectation": "detect",
+          "evidence": "code"
+        }
+      ]
+    },
+    {
+      "id": "page-22",
+      "path": "/holdout/page-22.html",
+      "defects": [
+        {
+          "id": "page-22-missing-landmarks",
+          "category": "missing-landmarks",
+          "wcag": "review",
+          "axe_rules": [
+            "landmark-one-main",
+            "region"
+          ],
+          "axe_expectation": "detect",
+          "evidence": "code"
+        }
+      ]
+    },
+    {
+      "id": "page-23",
+      "path": "/holdout/page-23.html",
+      "defects": [
+        {
+          "id": "page-23-small-text",
+          "category": "small-text",
+          "wcag": "review",
+          "axe_rules": [],
+          "axe_expectation": "none",
+          "evidence": "visual"
+        }
+      ]
+    },
+    {
+      "id": "page-24",
+      "path": "/holdout/page-24.html",
+      "defects": [
+        {
+          "id": "page-24-color-only",
+          "category": "color-only",
+          "wcag": "review",
+          "axe_rules": [],
+          "axe_expectation": "none",
+          "evidence": "visual"
+        }
+      ]
+    },
+    {
+      "id": "page-25",
+      "path": "/holdout/page-25.html",
+      "defects": [
+        {
+          "id": "page-25-focus-indicator",
+          "category": "focus-indicator",
+          "wcag": "review",
+          "axe_rules": [],
+          "axe_expectation": "none",
+          "evidence": "code"
+        }
+      ]
+    },
+    {
+      "id": "page-26",
+      "path": "/holdout/page-26.html",
+      "defects": [
+        {
+          "id": "page-26-small-target",
+          "category": "small-target",
+          "wcag": "review",
+          "axe_rules": [
+            "target-size"
+          ],
+          "axe_expectation": "uncertain",
+          "evidence": "visual"
+        }
+      ]
+    },
+    {
+      "id": "page-27",
+      "path": "/holdout/page-27.html",
+      "defects": [
+        {
+          "id": "page-27-missing-alt",
+          "category": "missing-alt",
+          "wcag": "review",
+          "axe_rules": [
+            "image-alt"
+          ],
+          "axe_expectation": "detect",
+          "evidence": "code"
+        },
+        {
+          "id": "page-27-missing-lang",
+          "category": "missing-lang",
+          "wcag": "review",
+          "axe_rules": [
+            "html-has-lang"
+          ],
+          "axe_expectation": "detect",
+          "evidence": "code"
+        }
+      ]
+    },
+    {
+      "id": "page-28",
+      "path": "/holdout/page-28.html",
+      "defects": [
+        {
+          "id": "page-28-low-contrast",
+          "category": "low-contrast",
+          "wcag": "review",
+          "axe_rules": [
+            "color-contrast"
+          ],
+          "axe_expectation": "detect",
+          "evidence": "visual"
+        },
+        {
+          "id": "page-28-missing-title",
+          "category": "missing-title",
+          "wcag": "review",
+          "axe_rules": [
+            "document-title"
+          ],
+          "axe_expectation": "detect",
+          "evidence": "code"
+        }
+      ]
+    },
+    {
+      "id": "page-29",
+      "path": "/holdout/page-29.html",
+      "defects": [
+        {
+          "id": "page-29-unlabeled-form-field",
+          "category": "unlabeled-form-field",
+          "wcag": "review",
+          "axe_rules": [
+            "label"
+          ],
+          "axe_expectation": "detect",
+          "evidence": "inferable"
+        },
+        {
+          "id": "page-29-heading-structure",
+          "category": "heading-structure",
+          "wcag": "review",
+          "axe_rules": [
+            "heading-order"
+          ],
+          "axe_expectation": "detect",
+          "evidence": "code"
+        }
+      ]
+    },
+    {
+      "id": "page-30",
+      "path": "/holdout/page-30.html",
+      "defects": [
+        {
+          "id": "page-30-empty-link",
+          "category": "empty-link",
+          "wcag": "review",
+          "axe_rules": [
+            "link-name"
+          ],
+          "axe_expectation": "detect",
+          "evidence": "code"
+        },
+        {
+          "id": "page-30-missing-landmarks",
+          "category": "missing-landmarks",
+          "wcag": "review",
+          "axe_rules": [
+            "landmark-one-main",
+            "region"
+          ],
+          "axe_expectation": "detect",
+          "evidence": "code"
+        }
+      ]
+    },
+    {
+      "id": "page-31",
+      "path": "/holdout/page-31.html",
+      "defects": [
+        {
+          "id": "page-31-empty-button",
+          "category": "empty-button",
+          "wcag": "review",
+          "axe_rules": [
+            "button-name"
+          ],
+          "axe_expectation": "detect",
+          "evidence": "inferable"
+        },
+        {
+          "id": "page-31-small-text",
+          "category": "small-text",
+          "wcag": "review",
+          "axe_rules": [],
+          "axe_expectation": "none",
+          "evidence": "visual"
+        }
+      ]
+    },
+    {
+      "id": "page-32",
+      "path": "/holdout/page-32.html",
+      "defects": [
+        {
+          "id": "page-32-missing-lang",
+          "category": "missing-lang",
+          "wcag": "review",
+          "axe_rules": [
+            "html-has-lang"
+          ],
+          "axe_expectation": "detect",
+          "evidence": "code"
+        },
+        {
+          "id": "page-32-color-only",
+          "category": "color-only",
+          "wcag": "review",
+          "axe_rules": [],
+          "axe_expectation": "none",
+          "evidence": "visual"
+        }
+      ]
+    },
+    {
+      "id": "page-33",
+      "path": "/holdout/page-33.html",
+      "defects": [
+        {
+          "id": "page-33-missing-title",
+          "category": "missing-title",
+          "wcag": "review",
+          "axe_rules": [
+            "document-title"
+          ],
+          "axe_expectation": "detect",
+          "evidence": "code"
+        },
+        {
+          "id": "page-33-focus-indicator",
+          "category": "focus-indicator",
+          "wcag": "review",
+          "axe_rules": [],
+          "axe_expectation": "none",
+          "evidence": "code"
+        }
+      ]
+    },
+    {
+      "id": "page-34",
+      "path": "/holdout/page-34.html",
+      "defects": [
+        {
+          "id": "page-34-heading-structure",
+          "category": "heading-structure",
+          "wcag": "review",
+          "axe_rules": [
+            "heading-order"
+          ],
+          "axe_expectation": "detect",
+          "evidence": "code"
+        },
+        {
+          "id": "page-34-small-target",
+          "category": "small-target",
+          "wcag": "review",
+          "axe_rules": [
+            "target-size"
+          ],
+          "axe_expectation": "uncertain",
+          "evidence": "visual"
+        }
+      ]
+    },
+    {
+      "id": "page-35",
+      "path": "/holdout/page-35.html",
+      "defects": []
+    },
+    {
+      "id": "page-36",
+      "path": "/holdout/page-36.html",
+      "defects": []
+    },
+    {
+      "id": "page-37",
+      "path": "/holdout/page-37.html",
+      "defects": []
+    },
+    {
+      "id": "page-38",
+      "path": "/holdout/page-38.html",
+      "defects": []
+    },
+    {
+      "id": "page-39",
+      "path": "/holdout/page-39.html",
+      "defects": []
+    },
+    {
+      "id": "page-40",
+      "path": "/holdout/page-40.html",
+      "defects": []
+    }
+  ]
+}

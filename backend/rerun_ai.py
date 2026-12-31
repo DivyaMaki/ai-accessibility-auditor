@@ -36,6 +36,7 @@ def build_vision_pages(pages, screenshot_dir=SCREENSHOT_DIR):
             continue
 
         vision_pages.append({
+            "visual_measurements": page.get("visual_measurements", []),
             "screenshot_path": Path(screenshot_dir) / page["screenshot"],
             "page_url": page["url"],
             "dom_context": json.dumps({

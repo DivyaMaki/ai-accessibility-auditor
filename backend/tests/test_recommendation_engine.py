@@ -10,7 +10,7 @@ from services.recommendation_engine import (
     wcag_from_tags,
 )
 
-REPORT = Path(__file__).resolve().parent.parent / "reports" / "scan_report.json"
+REPORT = Path(__file__).resolve().parent / "fixtures" / "recommendation_report.json"
 
 
 def violation(rule_id="image-alt", **extra):
@@ -72,7 +72,6 @@ def test_page_keeps_vision_result_separate_from_axe():
     assert result["vision_ai_analysis"]["status"] == "completed"
 
 
-@pytest.mark.skipif(not REPORT.exists(), reason="scan_report.json not present")
 def test_regression_on_saved_report():
     pages = json.loads(REPORT.read_text(encoding="utf-8"))
     counts = [generate_page_recommendations(p)["total_recommendations"] for p in pages]

@@ -19,5 +19,8 @@ backend/screenshots/
 backend/reports/
 backend/logs/
 frontend/preview.log
+backend/evaluation/holdout_results/collected.json
+backend/evaluation/holdout_results/screenshots/
+backend/evaluation/holdout_results/raw/
 test-reports/*
 !test-reports/.gitkeep

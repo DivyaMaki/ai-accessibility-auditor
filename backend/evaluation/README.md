@@ -1,5 +1,34 @@
 # Evaluation
 
+## Separate synthetic holdout
+
+The 40 pages in `frontend/public/holdout` and `holdout_truth.json` form a
+separate, frozen synthetic set with 42 planted defects and six clean controls.
+The pages share templates, so results cannot establish real-world accuracy.
+Keep these pages out of prompt tuning. The generator is provided for
+reproducibility and can be run with `python -m evaluation.build_holdout`.
+
+From `backend`, with the virtual environment and frontend dependencies installed
+
+```powershell
+python -m evaluation.holdout collect
+python -m evaluation.holdout score
+# Optional, uses Gemini quota
+python -m evaluation.holdout gemini --conditions C2 --runs 3
+python -m evaluation.holdout score
+```
+
+Use `--chromium "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"`
+with `collect` to use an installed Chromium-compatible browser. Results live
+under `holdout_results`, separately from the development benchmark. Gemini
+responses are cached by condition and run. Clear the corresponding cache
+before intentionally rerunning with a changed model or prompt.
+
+New product scans also collect bounded DOM measurements for AI observations.
+Contrast estimates cover simple opaque colors, target dimensions require
+spacing and exception review, and font size alone cannot establish readability.
+The report links a measurement to the element chosen by the model for review.
+
 Measures axe-core and Gemini against 14 planted accessibility defects on 16 pages
 (`frontend/public/eval`, answer key in `ground_truth.json`, currently version 2).
 

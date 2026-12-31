@@ -9,6 +9,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from google import genai
+from services.visual_measurements import verify_observation
 
 
 # Load environment variables from backend/.env
@@ -307,6 +308,38 @@ def _generate_with_fallback(client, input_content, page_count=0):
     return _generate_with_model(client, input_content, page_count)[0]
 
 
+def _structured_findings(raw_findings, axe_findings, measurements=()):
+    """Keep only usable fields and references to rules actually reported on this page."""
+    rule_ids = {item.get("id") for item in axe_findings if item.get("id")}
+    findings = []
+    for raw in raw_findings[:30]:
+        if not isinstance(raw, dict) or not isinstance(raw.get("title"), str):
+            continue
+        title = raw["title"].strip()[:200]
+        if not title:
+            continue
+        def field(name, limit=1200):
+            value = raw.get(name)
+            return value.strip()[:limit] if isinstance(value, str) else ""
+        confidence = field("confidence", 20).capitalize()
+        related = raw.get("related_axe_rule_ids", [])
+        findings.append({
+            "title": title, "description": field("description"),
+            "evidence": field("evidence"), "impact": field("impact"),
+            "suggested_fix": field("suggested_fix"),
+            "confidence": confidence if confidence in ("High", "Medium", "Low") else "Unknown",
+            "related_axe_rule_ids": list(dict.fromkeys(
+                rule for rule in (related if isinstance(related, list) else [])
+                if isinstance(rule, str) and rule in rule_ids
+            )),
+            "verification_required": True,
+            "verification": verify_observation(
+                field("measurement_type", 30), field("measurement_id", 20), measurements
+            ),
+        })
+    return findings
+
+
 def analyze_screenshots(pages):
     """
     Analyze multiple website screenshots using ONE Gemini request.
@@ -359,9 +392,15 @@ Important rules:
 - Do not claim that a website fully complies with WCAG.
 - Explain when additional DOM information or human verification is needed.
 
-For each issue provide: title, description, evidence from the screenshot,
-potential impact on users, suggested improvement, and confidence
-(High, Medium or Low). If a page shows no apparent issues, say so.
+For each issue provide a short title, description, specific evidence, potential
+impact on users, an actionable suggested_fix, and confidence (High, Medium or Low).
+If an observation appears to match an existing axe finding, include its exact
+rule ID in related_axe_rule_ids. Only include IDs supplied for this page and
+only when the observation appears to describe the same issue. Use [] if unsure.
+For contrast, font size or target size observations, use the matching
+measurement_id from visual_measurements and measurement_type (contrast,
+font_size or target_size). Use empty strings when no measurement matches.
+Use an empty findings array when no issues are apparent.
 
 Return ONLY valid JSON in exactly this structure:
 
@@ -370,7 +409,17 @@ Return ONLY valid JSON in exactly this structure:
         {
             "page_index": 1,
             "page_url": "the exact supplied page URL",
-            "analysis": "Detailed accessibility analysis for this page"
+            "findings": [{
+                "title": "Short issue title",
+                "description": "What may be wrong",
+                "evidence": "Specific visible or DOM evidence",
+                "impact": "Who may be affected and how",
+                "suggested_fix": "A concrete improvement to verify",
+                "confidence": "High|Medium|Low",
+                "related_axe_rule_ids": [],
+                "measurement_type": "",
+                "measurement_id": ""
+            }]
         }
     ]
 }
@@ -401,6 +450,7 @@ Do not wrap the JSON in Markdown code fences.
             "page_index": index,
             "page_url": page["page_url"],
             "dom_context": page.get("dom_context", ""),
+            "visual_measurements": page.get("visual_measurements", []),
             "axe_findings_summary": _compact_axe_findings(
                 page.get("axe_findings", [])
             ),
@@ -441,11 +491,6 @@ Do not wrap the JSON in Markdown code fences.
 
     for item in result.get("pages", []):
 
-        analysis = item.get("analysis")
-
-        if not analysis:
-            continue
-
         matched_url = None
         index = item.get("page_index")
 
@@ -454,8 +499,17 @@ Do not wrap the JSON in Markdown code fences.
         else:
             matched_url = by_url.get(_normalize_url(item.get("page_url")))
 
-        if matched_url and matched_url not in analyses:
-            analyses[matched_url] = analysis
+        if not matched_url or matched_url in analyses:
+            continue
+        raw_findings = item.get("findings")
+        if isinstance(raw_findings, list):
+            page = next(p for p in pages if p["page_url"] == matched_url)
+            findings = _structured_findings(raw_findings, page.get("axe_findings", []),
+                                            page.get("visual_measurements", []))
+            if findings or not raw_findings:
+                analyses[matched_url] = {"findings": findings}
+        elif isinstance(item.get("analysis"), str) and item["analysis"].strip():
+            analyses[matched_url] = item["analysis"]  # Older model response format.
 
     return analyses
 
@@ -470,7 +524,9 @@ def attach_vision_results(page_reports, analyses, batch_error=None):
 
         analysis = analyses.get(report.get("url"))
 
-        if analysis:
+        if isinstance(analysis, dict) and "findings" in analysis:
+            report["vision_ai"] = {"status": "completed", "findings": analysis["findings"]}
+        elif analysis:
             report["vision_ai"] = {
                 "status": "completed",
                 "analysis": analysis

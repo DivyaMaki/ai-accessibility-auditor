@@ -66,6 +66,31 @@ def reply(*items):
     return json.dumps({"pages": list(items)})
 
 
+def test_structured_findings_keep_only_reported_axe_rules(pages, install):
+    pages[0]["axe_findings"] = [{"id": "image-alt"}]
+    install(reply({"page_index": 1, "findings": [{
+        "title": "Image needs a description", "evidence": "Hero image",
+        "suggested_fix": "Describe the image", "confidence": "high",
+        "related_axe_rule_ids": ["image-alt", "invented", "image-alt"],
+    }]}))
+    result = vision_ai.analyze_screenshots(pages)
+    finding = result[pages[0]["page_url"]]["findings"][0]
+    assert finding["related_axe_rule_ids"] == ["image-alt"]
+    assert finding["confidence"] == "High"
+    assert finding["verification_required"] is True
+    reports = [{"url": pages[0]["page_url"]}]
+    vision_ai.attach_vision_results(reports, result)
+    assert reports[0]["vision_ai"]["findings"][0] == finding
+
+
+def test_empty_and_invalid_structured_results(pages, install):
+    install(reply({"page_index": 1, "findings": []},
+                  {"page_index": 2, "findings": [{"title": ""}]}))
+    result = vision_ai.analyze_screenshots(pages)
+    assert result[pages[0]["page_url"]] == {"findings": []}
+    assert pages[1]["page_url"] not in result
+
+
 def test_single_request_for_all_pages_and_index_matching(pages, install):
     client = install(reply(
         {"page_index": 1, "page_url": "wrong-url", "analysis": "A"},

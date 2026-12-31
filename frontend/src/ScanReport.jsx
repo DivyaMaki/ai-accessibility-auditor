@@ -54,7 +54,7 @@ function Finding({ rec, selected, canHighlight, onHighlight }) {
   const selectors = rec.affected_selectors || [];
 
   return (
-    <article className="finding">
+    <article className="finding" id={`axe-${rec.rule_id}`}>
       <header className="finding-header">
         <SeverityPill impact={rec.severity} />
         <h4>{rec.title}</h4>
@@ -129,6 +129,56 @@ const KEYBOARD_STOP = {
   repeated_focus: "A previously visited element received focus again.",
   check_error: "The check could not finish.",
 };
+
+function AiFindings({ vision, recs }) {
+  if (vision.status !== "completed") {
+    return <p>{vision.error || "No AI analysis is available for this page."}</p>;
+  }
+  if (!Array.isArray(vision.findings)) {
+    return <Markdown text={vision.analysis} />;
+  }
+  if (!vision.findings.length) return <p>No additional observations were reported.</p>;
+  return (
+    <div className="ai-findings">
+      {vision.findings.map((finding, index) => {
+        const related = recs.filter((rec) => finding.related_axe_rule_ids?.includes(rec.rule_id));
+        return (
+          <article className="finding ai-finding" key={`${finding.title}-${index}`}>
+            <header className="finding-header">
+              <h4>{finding.title}</h4>
+              <span className="ai-confidence">{finding.confidence || "Unknown"} confidence</span>
+            </header>
+            {finding.description && <p>{finding.description}</p>}
+            {finding.evidence && <p><strong>Evidence</strong> {finding.evidence}</p>}
+            {finding.impact && <p><strong>Potential impact</strong> {finding.impact}</p>}
+            {finding.suggested_fix && <p><strong>Suggested fix</strong> {finding.suggested_fix}</p>}
+            {finding.verification && (
+              <div className="verification">
+                <strong>{{
+                  measurement_supports: "Measurement supports observation",
+                  measurement_does_not_support: "Measurement does not support observation",
+                  needs_review: "Needs review",
+                }[finding.verification.status] || "Needs review"}</strong>
+                {" · "}{finding.verification.detail}
+                {finding.verification.selector && (
+                  <details><summary>Measured element</summary><code>{finding.verification.selector}</code></details>
+                )}
+              </div>
+            )}
+            {related.length > 0 && (
+              <p>Possible overlap with axe-core{" "}
+                {related.map((rec, i) => (
+                  <span key={rec.rule_id}>{i > 0 ? ", " : ""}<a href={`#axe-${rec.rule_id}`}>{rec.title}</a></span>
+                ))}
+              </p>
+            )}
+            <p className="muted">Verify this observation manually.</p>
+          </article>
+        );
+      })}
+    </div>
+  );
+}
 
 function KeyboardPanel({ audit }) {
   if (!audit) return null;
@@ -233,17 +283,13 @@ function PagePanel({ page }) {
               <AiBadge status={vision.status === "completed" ? "completed" : "failed"} />
             </summary>
 
-            {vision.status === "completed" ? (
-              <>
-                <p className="muted">
-                  Advisory observations from Gemini. They are not confirmed WCAG
-                  violations and should be verified.
-                </p>
-                <Markdown text={vision.analysis} />
-              </>
-            ) : (
-              <p>{vision.error || "No AI analysis is available for this page."}</p>
+            {vision.status === "completed" && (
+              <p className="muted">
+                Advisory observations from Gemini. They are not confirmed WCAG
+                violations and should be verified.
+              </p>
             )}
+            <AiFindings vision={vision} recs={recs} />
           </details>
         </div>
       </div>

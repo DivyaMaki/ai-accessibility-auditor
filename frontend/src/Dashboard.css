@@ -386,6 +386,9 @@
   margin-top: 20px;
 }
 .ai-panel summary { cursor: pointer; font-weight: 700; font-size: 16px; }
+.ai-findings { margin-top: 14px; }
+.ai-finding { border-left-color: #50728f; }
+.ai-confidence { font-size: 13px; color: var(--muted); }
 .keyboard-steps { padding-left: 24px; }
 .keyboard-steps li { margin: 8px 0; overflow-wrap: anywhere; }
 .keyboard-steps code { font-size: 12px; }

@@ -56,6 +56,31 @@ afterEach(() => {
 });
 
 describe("ScanReport", () => {
+  it("renders actionable AI cards with links to matching axe findings", async () => {
+    const report = completed();
+    report.pages[0].vision_ai = { status: "completed", findings: [{
+      title: "Hero image description", description: "Description may be missing.",
+      evidence: "Hero image", impact: "Screen reader users may miss context.",
+      suggested_fix: "Add descriptive alt text.", confidence: "High",
+      related_axe_rule_ids: ["image-alt"],
+    }] };
+    api.getScan.mockResolvedValue(report);
+    render(<ScanReport scanId="abc" />);
+    expect(await screen.findByText("Hero image description")).toBeTruthy();
+    expect(screen.getByText("Add descriptive alt text.")).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Missing alternative text" }).getAttribute("href"))
+      .toBe("#axe-image-alt");
+    expect(screen.getByText("High confidence")).toBeTruthy();
+  });
+
+  it("handles an empty structured AI result", async () => {
+    const report = completed();
+    report.pages[0].vision_ai = { status: "completed", findings: [] };
+    api.getScan.mockResolvedValue(report);
+    render(<ScanReport scanId="abc" />);
+    expect(await screen.findByText("No additional observations were reported.")).toBeTruthy();
+  });
+
   it("shows advisory keyboard observations for new reports", async () => {
     const report = completed();
     report.pages[0].keyboard_audit = {

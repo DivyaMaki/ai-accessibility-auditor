@@ -9,6 +9,7 @@ from database import complete_scan, create_scan, fail_scan, set_progress
 from services.vision_ai import analyze_screenshots, attach_vision_results
 from services.recommendation_engine import generate_page_recommendations
 from services.keyboard_audit import audit_keyboard
+from services.visual_measurements import collect_measurements
 from playwright.sync_api import sync_playwright
 
 
@@ -378,6 +379,7 @@ def _scan(start_url, skip_vision, max_pages, scan_id):
             try:
 
                 data = inspect_page(page, current_url)
+                data["visual_measurements"] = collect_measurements(page)
                 # data["recommendations"] = generate_page_recommendations(data)
 
                 screenshot_name = (
@@ -399,6 +401,7 @@ def _scan(start_url, skip_vision, max_pages, scan_id):
                 # Collect context for the single batch Gemini request
                 # that runs after crawling finishes.
                 vision_entry = {
+                    "visual_measurements": data["visual_measurements"],
                     "screenshot_path": SCREENSHOT_DIR / screenshot_name,
                     "page_url": current_url,
                     "dom_context": json.dumps({
